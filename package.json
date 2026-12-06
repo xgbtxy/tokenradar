@@ -1,0 +1,55 @@
+{
+  "name": "tokenradar-mcp",
+  "mcpName": "io.github.xgbtxy/tokenradar",
+  "version": "2.1.0",
+  "description": "Zero-dependency LLM API cost calculator, 80/20 hybrid router, white-hat free credits & anti-scam redline checker CLI and stdio MCP server.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "tokenradar": "./bin/tokenradar.mjs",
+    "tokenradar-mcp": "./mcp/server.mjs"
+  },
+  "exports": {
+    ".": "./lib/calc.mjs",
+    "./calc": "./lib/calc.mjs",
+    "./cli": "./bin/tokenradar.mjs",
+    "./mcp": "./mcp/server.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "mcp/",
+    "tokenradar_public_index.json",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check lib/calc.mjs && node --check bin/tokenradar.mjs && node --check mcp/server.mjs && node --check tests/mcp-cli.test.mjs",
+    "test": "node --test tests/mcp-cli.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "llm",
+    "api-pricing",
+    "cost-calculator",
+    "hybrid-router",
+    "x402",
+    "openai",
+    "anthropic",
+    "gemini",
+    "deepseek"
+  ],
+  "homepage": "https://xgbtxy.github.io/tokenradar/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xgbtxy/tokenradar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xgbtxy/tokenradar/issues"
+  }
+}

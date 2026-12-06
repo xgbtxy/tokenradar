@@ -96,6 +96,12 @@ jobs:
             "llms.txt",
             "robots.txt",
             "sitemap.xml",
+            "package.json",
+            "server.json",
+            "lib/calc.mjs",
+            "bin/tokenradar.mjs",
+            "mcp/server.mjs",
+            "tests/mcp-cli.test.mjs",
             ".github/ISSUE_TEMPLATE/custom-audit-request.md",
           ]) {
             const text = fs.readFileSync(file, "utf8");
@@ -112,11 +118,16 @@ jobs:
           console.log("All JS syntax, JSON-LD, JSON schema, OG asset, and zero-leak checks PASSED.");
           EOF
 
+      - name: Run zero-dependency CLI & stdio MCP server syntax & unit tests
+        run: |
+          npm run check
+          node --test tests/mcp-cli.test.mjs
+
       - name: Stage static site artifact
         if: github.event_name != 'pull_request'
         run: |
           mkdir -p _site
-          cp index.html tokenradar_public_index.json og-card.png llms.txt robots.txt sitemap.xml LICENSE README.md .nojekyll _site/
+          cp index.html tokenradar_public_index.json server.json og-card.png llms.txt robots.txt sitemap.xml LICENSE README.md .nojekyll _site/
 
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'

@@ -25,6 +25,13 @@ Supported parameters:
 - `batch`: Official Batch API -50% toggle (`0` or `1`)
 - `lang`: Interface language (`en` or `zh`)
 
+## Zero-Install Local CLI & stdio MCP Server (Node 20+, Zero Dependencies)
+
+- **CLI Quickstart**: `npx -y github:xgbtxy/tokenradar calc --in 50 --out 10 --cache 0.4`
+- **Redline Check**: `npx -y github:xgbtxy/tokenradar redline --sku ultra20x --price 42`
+- **Official Free Credits**: `npx -y github:xgbtxy/tokenradar free-credits`
+- **Local stdio MCP Server**: `npx -y github:xgbtxy/tokenradar` (exposes `estimate_llm_cost`, `check_ai_floor_redline`, `list_official_free_credits`; see `server.json`)
+
 ## Live x402 API & MCP Server
 
 - **MCP Server URL** (Claude Desktop / Cursor): `https://cf-x402-mcp.yan8925298.workers.dev/mcp`

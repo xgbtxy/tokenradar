@@ -6,9 +6,44 @@
 
 **Live Zero-Login Web Calculator (EN / 中文):** **https://xgbtxy.github.io/tokenradar/**  
 **Machine-Readable JSON Pricing Index:** **https://xgbtxy.github.io/tokenradar/tokenradar_public_index.json**  
-**LLM Agent Discovery (`llms.txt`):** **https://xgbtxy.github.io/tokenradar/llms.txt**
+**LLM Agent Discovery (`llms.txt`):** **https://xgbtxy.github.io/tokenradar/llms.txt**  
+**Zero-Install Local CLI & stdio MCP (Node 20+, 0 deps):** `npx -y github:xgbtxy/tokenradar calc --in 50 --out 10 --cache 0.4`
 
-TokenRadar is a permanent, zero-dependency, single-file static web calculator and machine-readable JSON index for **official public LLM API pricing**, **80/20 hybrid model routing**, and **verified official white-hat free-credit / off-peak programs**.
+TokenRadar is a permanent, zero-dependency static web calculator, **Node 20 ESM CLI + stdio MCP server**, and machine-readable JSON index for **official public LLM API pricing**, **80/20 hybrid model routing**, **verified official white-hat free-credit / off-peak programs**, and **deterministic anti-scam redline checks**.
+
+---
+
+## Zero-Install CLI & Local stdio MCP Server (Node 20+, 0 Dependencies)
+
+Run TokenRadar directly from your terminal or connect it to **Claude Desktop**, **Cursor**, or **Windsurf** with zero API keys and zero external npm dependencies:
+
+```bash
+# 1. Estimate monthly LLM API spend + 80/20 hybrid router savings (supports --json)
+npx -y github:xgbtxy/tokenradar calc --in 50 --out 10 --cache 0.4
+
+# 2. Deterministic anti-scam / anti-black-card redline check (e.g. rejects <$55 Ultra 20X Admin)
+npx -y github:xgbtxy/tokenradar redline --sku ultra20x --price 42
+
+# 3. List 5 verified official white-hat free-credit & off-peak programs
+npx -y github:xgbtxy/tokenradar free-credits --in 50 --out 10 --cache 0.4
+```
+
+### Connect to Claude Desktop, Cursor, or Windsurf (Local stdio MCP — Free, Zero Keys)
+
+Add this snippet to `claude_desktop_config.json`, `.cursor/mcp.json`, or Windsurf `mcp_config.json` to expose 3 read-only local MCP tools (`estimate_llm_cost`, `check_ai_floor_redline`, `list_official_free_credits`):
+
+```json
+{
+  "mcpServers": {
+    "tokenradar-local": {
+      "command": "npx",
+      "args": ["-y", "github:xgbtxy/tokenradar"]
+    }
+  }
+}
+```
+
+Need hosted machine-to-machine routing or deep audit delivery? Use the live **$0.01 Base USDC x402 API/MCP** below or unlock the full **0-SIM BEP20 Audit Pack** at **[xgbtxy.github.io/tip.html](https://xgbtxy.github.io/tip.html)** (or submit a [Custom Audit GitHub Issue](https://github.com/xgbtxy/tokenradar/issues/new?template=custom-audit-request.md)).
 
 ---
 
@@ -88,10 +123,14 @@ console.log(`Verified ${jsBlocks.length} JS blocks + ${ldBlocks.length} JSON-LD 
 
 # 2. Validate tokenradar_public_index.json schema
 node -e '
+const fs = require("fs");
 const data = JSON.parse(fs.readFileSync("tokenradar_public_index.json", "utf8"));
 if (data.schema_version !== "2.1" || data.models.length < 10) throw new Error("Invalid index");
 console.log(`JSON index OK: ${data.models.length} models (${data.snapshot_date})`);
 '
+
+# 3. Syntax-check and run the zero-dependency Node 20 CLI & stdio MCP test suite
+npm run check && npm test
 ```
 
 ## License
