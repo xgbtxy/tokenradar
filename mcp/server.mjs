@@ -258,19 +258,30 @@ export function handleJsonRpcMessage(msg) {
         error: { code: -32602, message: "Missing required params.name" }
       };
     }
-    const output = executeTool(toolName, params.arguments);
-    if (!output) {
+    try {
+      const output = executeTool(toolName, params.arguments);
+      if (!output) {
+        return {
+          jsonrpc: "2.0",
+          id,
+          error: { code: -32601, message: `Unknown tool: ${toolName}` }
+        };
+      }
       return {
         jsonrpc: "2.0",
         id,
-        error: { code: -32601, message: `Unknown tool: ${toolName}` }
+        result: output
+      };
+    } catch (err) {
+      return {
+        jsonrpc: "2.0",
+        id,
+        error: {
+          code: -32603,
+          message: err instanceof Error ? err.message : "Internal tool execution error"
+        }
       };
     }
-    return {
-      jsonrpc: "2.0",
-      id,
-      result: output
-    };
   }
 
   return {
