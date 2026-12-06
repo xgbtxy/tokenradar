@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TokenRadar v2.1 — Free LLM API Cost &amp; Free-Credits Calculator (0-SIM)</title>
+  <meta name="description" content="Zero-login LLM API pricing &amp; official free-credits calculator (OpenAI, Anthropic, Google Gemini, DeepSeek, xAI) + 0-SIM BEP20 USDT/USDC &amp; Direct TON checkout." />
+  <link rel="canonical" href="https://xgbtxy.github.io/tokenradar/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TokenRadar v2.1 — Free LLM API Cost &amp; Free-Credits Calculator" />
+  <meta property="og:description" content="Compare 12 official LLM APIs, compute 80/20 hybrid routing savings, and claim official white-hat free credits (OpenAI 10M/day, xAI $150/mo, DeepSeek off-peak)." />
+  <meta property="og:url" content="https://xgbtxy.github.io/tokenradar/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b111b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2322c55e'%3ETR%3C/text%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      var inTg = !!(window.TelegramWebviewProxy || /[?&#]tgWebApp(?:Data|Platform|Version)=/.test((window.location && (window.location.search + window.location.hash)) || ""));
+      if (inTg) {
+        var s = document.createElement("script");
+        s.src = "https://telegram.org/js/telegram-web-app.js";
+        s.async = true;
+        s.onload = function () {
+          if (window.Telegram && window.Telegram.WebApp) {
+            window.Telegram.WebApp.ready();
+            window.Telegram.WebApp.expand();
+          }
+        };
+        document.head.appendChild(s);
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #0b111b);
+      --card: var(--tg-theme-secondary-bg-color, #141e2e);
+      --card-elev: rgba(255, 255, 255, 0.03);
+      --text: var(--tg-theme-text-color, #eef4fc);
+      --hint: var(--tg-theme-hint-color, #94a3b8);
+      --btn: var(--tg-theme-button-color, #2aabee);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+      --accent: #22c55e;
+      --ton: #0098ea;
+      --gold: #f59e0b;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px 14px 28px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.16rem; margin: 0; letter-spacing: -0.01em; }
+    .subtitle { font-size: 0.8rem; color: var(--hint); margin-top: 2px; }
+    .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .pill-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: transparent;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--hint);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tab-btn.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: transparent;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+    .val { font-weight: 700; color: var(--btn); }
+    input[type="range"] { width: 100%; accent-color: var(--btn); }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      background: var(--bg);
+      color: var(--hint);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: rgba(42, 171, 238, 0.2);
+      color: var(--btn);
+      border-color: var(--btn);
+    }
+    select, .pill-toggle {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .pill-toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .hybrid-card {
+      border-left: 4px solid var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    .savings-big { font-size: 1.24rem; font-weight: 800; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--hint); font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(42, 171, 238, 0.16);
+      color: var(--btn);
+      margin-left: 4px;
+    }
+    .badge.cheapest { background: rgba(34, 197, 94, 0.18); color: var(--accent); }
+    .badge.ton { background: rgba(0, 152, 234, 0.2); color: #38bdf8; }
+    .badge.stars { background: rgba(245, 158, 11, 0.2); color: var(--gold); }
+    .credit-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 9px;
+      background: var(--card-elev);
+    }
+    .credit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .credit-save { font-weight: 800; color: var(--accent); font-size: 0.9rem; white-space: nowrap; }
+    .credit-meta { font-size: 0.77rem; color: var(--hint); }
+    .credit-link { color: var(--btn); text-decoration: none; font-weight: 600; font-size: 0.76rem; }
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .plan-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .plan-box.selected {
+      border-color: var(--btn);
+      box-shadow: 0 0 0 1px var(--btn);
+    }
+    .plan-title { font-weight: 700; font-size: 0.88rem; }
+    .plan-price { font-size: 0.8rem; color: var(--hint); margin-top: 3px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn-primary, .btn-ton, .btn-secondary {
+      flex: 1 1 190px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--btn); color: var(--btn-text); }
+    .btn-ton { background: var(--ton); color: #ffffff; }
+    .btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .payout-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .payout-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px;
+      font-size: 0.76rem;
+    }
+    .payout-pill strong { display: block; font-size: 0.84rem; margin-bottom: 2px; }
+    .ton-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px dashed var(--ton);
+      background: rgba(0, 152, 234, 0.08);
+      font-size: 0.8rem;
+    }
+    .ton-box.visible { display: block; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+      background: var(--bg);
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin: 6px 0;
+      font-size: 0.76rem;
+    }
+    .share-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .toast {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+    .verify-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tx-input {
+      flex: 1 1 250px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+    }
+    .unlock-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: rgba(34, 197, 94, 0.08);
+    }
+    .unlock-panel.visible { display: block; }
+    .code-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 6px 0;
+    }
+    .checklist {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.79rem;
+      line-height: 1.5;
+    }
+    footer {
+      font-size: 0.74rem;
+      color: var(--hint);
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+  <script>window.__TOKENRADAR_STATIC_DEMO__ = true;window.__TOKENRADAR_EMBEDDED_SNAPSHOT_DATE__ = "2026-12-06";window.__TOKENRADAR_EMBEDDED_MODELS__ = [{"id": "openai/gpt-4.1", "provider": "OpenAI", "name": "GPT-4.1", "tier": "frontier", "caps": ["coding", "reasoning", "general", "tool_use", "long_context"], "inP": 2.0, "outP": 8.0, "cacheP": 0.5, "batch": 50.0}, {"id": "openai/gpt-4.1-mini", "provider": "OpenAI", "name": "GPT-4.1 Mini", "tier": "balanced", "caps": ["coding", "general", "tool_use", "long_context"], "inP": 0.4, "outP": 1.6, "cacheP": 0.1, "batch": 50.0}, {"id": "openai/gpt-4.1-nano", "provider": "OpenAI", "name": "GPT-4.1 Nano", "tier": "economy", "caps": ["general", "tool_use", "long_context"], "inP": 0.1, "outP": 0.4, "cacheP": 0.025, "batch": 50.0}, {"id": "anthropic/claude-sonnet-4", "provider": "Anthropic", "name": "Claude Sonnet 4", "tier": "frontier", "caps": ["coding", "reasoning", "general", "tool_use"], "inP": 3.0, "outP": 15.0, "cacheP": 0.3, "batch": 50.0}, {"id": "anthropic/claude-haiku-3.5", "provider": "Anthropic", "name": "Claude 3.5 Haiku", "tier": "balanced", "caps": ["coding", "general", "tool_use"], "inP": 0.8, "outP": 4.0, "cacheP": 0.08, "batch": 50.0}, {"id": "google/gemini-2.5-pro", "provider": "Google", "name": "Gemini 2.5 Pro", "tier": "frontier", "caps": ["coding", "reasoning", "general", "tool_use", "long_context"], "inP": 1.25, "outP": 10.0, "cacheP": 0.3125, "batch": 50.0}, {"id": "google/gemini-2.5-flash", "provider": "Google", "name": "Gemini 2.5 Flash", "tier": "economy", "caps": ["coding", "reasoning", "general", "tool_use", "long_context"], "inP": 0.15, "outP": 0.6, "cacheP": 0.0375, "batch": 50.0}, {"id": "deepseek/deepseek-chat", "provider": "DeepSeek", "name": "DeepSeek V3 (Chat)", "tier": "economy", "caps": ["coding", "general", "tool_use"], "inP": 0.27, "outP": 1.1, "cacheP": 0.07, "batch": 0.0}, {"id": "deepseek/deepseek-reasoner", "provider": "DeepSeek", "name": "DeepSeek R1 (Reasoner)", "tier": "balanced", "caps": ["coding", "reasoning"], "inP": 0.55, "outP": 2.19, "cacheP": 0.14, "batch": 0.0}, {"id": "xai/grok-3-mini", "provider": "xAI", "name": "Grok 3 Mini", "tier": "balanced", "caps": ["coding", "reasoning", "general", "tool_use"], "inP": 0.3, "outP": 0.5, "cacheP": 0.075, "batch": 0.0}, {"id": "groq/llama-3.3-70b-versatile", "provider": "Groq", "name": "Llama 3.3 70B Versatile", "tier": "balanced", "caps": ["general", "coding", "tool_use"], "inP": 0.59, "outP": 0.79, "cacheP": 0.59, "batch": 50.0}, {"id": "openrouter/qwen3-coder-480b", "provider": "OpenRouter", "name": "Qwen3 Coder 480B (Routed)", "tier": "balanced", "caps": ["coding", "tool_use", "long_context"], "inP": 0.3, "outP": 1.2, "cacheP": 0.15, "batch": 0.0}];</script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1 id="titleText">TokenRadar v2.1 — AI Cost-Guard</h1>
+        <div class="subtitle" id="subText">Official 5-Model API Pricing & Free Credits (2026-12-06) · 0-SIM Web + Stars XTR + Direct TON</div>
+      </div>
+      <div class="header-actions">
+        <button class="pill-btn" id="openCheckoutTop" type="button">Pro / TON</button>
+        <button class="pill-btn" id="langToggle" type="button">中文 / EN</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="calc" id="tabCalcBtn" type="button">5-Model Router</button>
+      <button class="tab-btn" data-tab="credits" id="tabCreditsBtn" type="button">Official Free Credits</button>
+      <button class="tab-btn" data-tab="benchmark" id="tabBenchmarkBtn" type="button">Market Benchmark Demo</button>
+      <button class="tab-btn" data-tab="checkout" id="tabCheckoutBtn" type="button">0-SIM Checkout</button>
+    </nav>
+
+    <!-- Shared Workload Sliders -->
+    <section class="card" id="workloadCard">
+      <div class="grid">
+        <div>
+          <label><span data-i18n="inLabel">Monthly Input (M tokens)</span><span class="val" id="inVal">50M</span></label>
+          <input id="inSlider" type="range" min="1" max="500" step="1" value="50" />
+        </div>
+        <div>
+          <label><span data-i18n="outLabel">Monthly Output (M tokens)</span><span class="val" id="outVal">10M</span></label>
+          <input id="outSlider" type="range" min="1" max="100" step="1" value="10" />
+        </div>
+        <div>
+          <label><span data-i18n="cacheLabel">Prompt Cache Hit (%)</span><span class="val" id="cacheVal">40%</span></label>
+          <input id="cacheSlider" type="range" min="0" max="90" step="5" value="40" />
+        </div>
+        <div>
+          <label><span data-i18n="compLabel">Context Compression (%)</span><span class="val" id="compVal">50%</span></label>
+          <input id="compSlider" type="range" min="0" max="80" step="5" value="50" />
+        </div>
+      </div>
+      <div class="controls-row">
+        <select id="capFilter" aria-label="Capability filter">
+          <option value="all">All Capabilities</option>
+          <option value="coding">Coding</option>
+          <option value="reasoning">Reasoning</option>
+          <option value="long_context">Long Context (200k+)</option>
+        </select>
+        <label class="pill-toggle">
+          <input id="batchToggle" type="checkbox" />
+          <span data-i18n="batchLabel">Batch API (-50% where supported)</span>
+        </label>
+      </div>
+      <div class="chip-row" id="providerChips">
+        <button class="chip active" data-provider="all" type="button">All 5+ Families</button>
+        <button class="chip" data-provider="OpenAI" type="button">GPT (OpenAI)</button>
+        <button class="chip" data-provider="Anthropic" type="button">Claude (Anthropic)</button>
+        <button class="chip" data-provider="Google" type="button">Gemini (Google)</button>
+        <button class="chip" data-provider="xAI" type="button">Grok (xAI)</button>
+        <button class="chip" data-provider="DeepSeek" type="button">DeepSeek</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: 5-Model Cost & Routing Calculator -->
+    <div class="tab-panel active" id="panel-calc">
+      <section class="card hybrid-card">
+        <div>
+          <div style="font-weight:700;" id="hybridTitle">Hybrid 80/20 Routing Savings</div>
+          <div class="subtitle" id="hybridDesc">80% Economy/Balanced + 20% Frontier vs 100% Frontier raw</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="savings-big" id="hybridSavings">$0.00/mo</div>
+          <div class="subtitle" id="hybridMeta">Hybrid $0.00 vs Frontier $0.00</div>
+        </div>
+      </section>
+
+      <section class="card" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="colModel">Official Model</th>
+              <th class="num" data-i18n="colRate">In / Out ($/1M)</th>
+              <th class="num" data-i18n="colOpt">Est. Monthly</th>
+              <th class="num" data-i18n="colSave">Saved</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <div style="font-weight:700;" id="shareTitle">Share Your Verified Savings Stack</div>
+        <div class="subtitle" id="ctaDesc">Tip: deterministic AST/log compression (e.g. open-source xgbtxy/ap) cuts agent input tokens 40-70% before hitting paid APIs.</div>
+        <div class="share-row">
+          <button class="btn-primary" id="btnCalcToCheckout" type="button">Get $0.99 Stack Audit / $19/wk Radar (0-SIM BEP20 USDT) →</button>
+          <button class="btn-secondary" id="btnCopySummary" type="button">Copy Savings Summary</button>
+          <a class="btn-secondary" id="btnShareTg" href="#" target="_blank" rel="noopener">Share to Telegram</a>
+          <a class="btn-secondary" id="btnShareX" href="#" target="_blank" rel="noopener">Post to X</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: Official Free-Credits & Off-Peak Discounts -->
+    <div class="tab-panel" id="panel-credits">
+      <section class="card">
+        <div style="font-weight:700; margin-bottom:4px;" id="creditsHeading">Verified Official White-Hat Free Credits & Off-Peak Programs</div>
+        <div class="subtitle" id="creditsSub">100% official vendor programs (OpenAI, xAI, Google AI Studio, AWS Activate Bedrock, DeepSeek Off-Peak). Zero gray-market accounts.</div>
+        <div id="creditsList" style="margin-top:10px;"></div>
+      </section>
+    </div>
+
+    <!-- TAB 3: 100% Anonymized Market Benchmark Demo (Strictly Separated from Official API Pricing) -->
+    <div class="tab-panel" id="panel-benchmark">
+      <section class="card">
+        <div style="font-weight:700;" id="benchHeading">Anonymized Market Spread Benchmark Demo (Research Consulting Only)</div>
+        <div class="subtitle" id="benchSub">Strictly separated from Official Public API Pricing. Aggregated stats from 956 shops · 133 direct sources · 768 live quotes · 22/50 curated batch (2026-12-06, 0 usernames, 0 private domains).</div>
+        <div class="ton-box visible" style="margin-top:10px; border-color:#f59e0b; background:rgba(245,158,11,0.08);">
+          <strong id="benchDisclaimerTitle">Compliance Redline:</strong>
+          <span id="benchDisclaimerText">纯调研核验咨询，不卖号/不做资金担保/严拒黑卡 (Pure research &amp; verification consulting only — no account sales, no escrow, strict anti-black-card redline).</span>
+        </div>
+        <div style="overflow-x:auto; margin-top:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th id="benchColItem">Tier / Benchmark Item</th>
+                <th class="num" id="benchColMarket">Anonymized Range</th>
+                <th class="num" id="benchColOfficial">Official / Reference</th>
+                <th id="benchColRule">Verification Rule</th>
+              </tr>
+            </thead>
+            <tbody id="benchmarkBody">
+              <tr>
+                <td><strong>Ultra 20X Dedicated 25K</strong></td>
+                <td class="num"><span class="badge ton">$30.00</span></td>
+                <td class="num">$199.99–$249.99</td>
+                <td>Direct source floor; reject &lt;$55 unverified</td>
+              </tr>
+              <tr>
+                <td><strong>Admin 6-Seat Team Pool</strong></td>
+                <td class="num"><span class="badge ton">$66.65–$67.96</span></td>
+                <td class="num">Team / Seat Retail</td>
+                <td>Multi-seat pool benchmark</td>
+              </tr>
+              <tr>
+                <td><strong>Claude $100 / $500 API Credit &amp; Haiku PAYG</strong></td>
+                <td class="num"><span class="badge ton">$1.40 / $5.00</span></td>
+                <td class="num">$100.00 / $500.00</td>
+                <td>API credit spread · Haiku PAYG from $0.08/$0.40 per 1M</td>
+              </tr>
+              <tr>
+                <td><strong>Gemini 12M Student Tier</strong></td>
+                <td class="num"><span class="badge ton">$0.80</span></td>
+                <td class="num">Retail Student Plan</td>
+                <td>New verified in-stock 12M floor (down from $0.85)</td>
+              </tr>
+              <tr>
+                <td><strong>Veo 3 45K &amp; Direct-Origin Media/Flash APIs</strong></td>
+                <td class="num"><span class="badge ton">$4.43–$4.50</span></td>
+                <td class="num">Official Credit / API Tier</td>
+                <td>Veo 3.1 from $0.025/video · ElevenLabs $0.028/1k chars · DeepSeek Flash $0.0025/1M</td>
+              </tr>
+              <tr>
+                <td><strong>&lt;$55 Anti-Black-Card Redline</strong></td>
+                <td class="num"><span class="badge stars">&lt; $55.00 REJECT</span></td>
+                <td class="num">Safety Floor</td>
+                <td>Auto-reject suspected stolen/black-card offers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cta-row" style="margin-top:12px;">
+          <button class="btn-ton" id="btnBenchToCheckout" type="button">Unlock Weekly Floor Radar ($19 USDT/wk) or Category ($29 USDT) -></button>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 4: 0-SIM Dual-Rail & USDT Checkout Drawer -->
+    <div class="tab-panel" id="panel-checkout">
+      <section class="card">
+        <div style="font-weight:700;" id="ctaTitle">Sovereign Dual-Rail Checkout: Telegram Stars (XTR) + Direct TON</div>
+        <div class="subtitle" id="checkoutSub">Choose a plan and settle via native Telegram Stars or instant Direct TON (0% IAP cut, ~$0.005 gas).</div>
+
+        <div class="plan-grid" id="planGrid">
+          <div class="plan-box selected" data-plan="pro_monthly">
+            <div class="plan-title">Pro Monthly (30d)</div>
+            <div class="plan-price"><strong>250 ★</strong> · or <strong>$2.99 (~1.0 TON)</strong></div>
+            <div class="subtitle">Unlimited /budget, /watch alerts, deep /audit & CSV/JSON export</div>
+          </div>
+          <div class="plan-box" data-plan="stack_audit_pack">
+            <div class="plan-title">Stack Audit Pack</div>
+            <div class="plan-price"><strong>75 ★</strong> · or <strong>$0.99 (~0.33 TON)</strong></div>
+            <div class="subtitle">One-off deep routing & prompt-compression report</div>
+          </div>
+          <div class="plan-box" data-plan="team_desk_monthly">
+            <div class="plan-title">Team Desk (30d)</div>
+            <div class="plan-price"><strong>1,200 ★</strong> · or <strong>$14.99 (~5.0 TON)</strong></div>
+            <div class="subtitle">Team-wide routing + CSV/JSON webhook feed + 5 audit credits</div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn-primary" id="btnPayStars" type="button">Pay via Telegram Stars · 250 ★</button>
+          <button class="btn-ton" id="btnPayTon" type="button">Pay Direct via TON / Tonkeeper · 1.0 TON</button>
+        </div>
+
+        <div class="ton-box" id="tonIntentBox">
+          <div><strong id="tonBoxTitle">Signed Direct TON Payment Intent</strong> <span class="badge ton">0% IAP · ~5s</span></div>
+          <div class="subtitle" id="tonBoxAmount"></div>
+          <div class="mono" id="tonBoxMemo"></div>
+          <div class="cta-row">
+            <a class="btn-ton" id="tonkeeperLink" href="#" target="_blank" rel="noopener">Open Tonkeeper</a>
+            <a class="btn-secondary" id="tonDeepLink" href="#">Open ton:// Wallet</a>
+            <button class="btn-secondary" id="btnCopyMemo" type="button">Copy Memo</button>
+            <button class="btn-primary" id="btnVerifyTonAuto" type="button">I Paid — Verify Automatically</button>
+          </div>
+          <div class="subtitle" style="margin-top:6px;" id="tonVerifyHint">After transfer confirms (~5s), tap Verify Automatically above or run /verifyton in the bot.</div>
+        </div>
+
+        <div class="payout-strip">
+          <div class="payout-pill">
+            <strong>Direct Native TON <span class="badge ton">99.8% Net</span></strong>
+            ~$0.005 gas · 0d hold · self-custody Tonkeeper -> Binance sweep
+          </div>
+          <div class="payout-pill">
+            <strong>USDT / Binance Pay <span class="badge ton">~99.3% Net</span></strong>
+            TON / BEP20 / TRC20 · 0d hold · Team Desk &amp; B2B CN-compatible
+          </div>
+          <div class="payout-pill">
+            <strong>Telegram Stars <span class="badge stars">~65% Net</span></strong>
+            XTR -> Fragment -> TON -> Binance · 21d hold · 1,000 XTR min
+          </div>
+        </div>
+        <div class="subtitle" style="margin-top:8px;" id="cnRailNote">100% CN-compatible sovereign rails only (CN-blocked card MoRs excluded). Supports Telegram Mini App Affiliate Program (XTR rev-share) &amp; /invite (+7d Pro).</div>
+
+        <div class="cta-row" style="margin-top:10px;">
+          <button class="btn-secondary" id="btnPro" type="button">Quick Stars Pro · 250 ★ / 30d</button>
+          <button class="btn-secondary" id="btnAudit" type="button">Quick Audit Pack · 75 ★</button>
+        </div>
+
+        <div class="ton-box visible" id="usdtSlipSection" style="margin-top:14px;">
+          <div>
+            <strong id="usdtSlipTitle">0-SIM Instant USDT &amp; Binance Pay Order Slip Generator</strong>
+            <span class="badge ton">0-SIM Web Ready</span>
+          </div>
+          <div class="subtitle" id="usdtSlipSub" style="margin-top:4px;">
+            No Telegram login or overseas card required. Select a tier &amp; network to generate a PII-free order slip (<span id="webBuyerBadge">web_...</span>).
+          </div>
+          <div style="margin-top:8px;">
+            <label for="usdtTierSlider">
+              <span id="usdtTierLabel">0-SIM Tier Slider</span>
+              <span class="val" id="usdtTierVal">$19.00 USDT · Weekly Floor-Price Radar (7d)</span>
+            </label>
+            <input id="usdtTierSlider" type="range" min="0" max="4" step="1" value="3" />
+          </div>
+          <div class="controls-row" style="margin-top:8px;">
+            <select id="usdtTierSelect" aria-label="0-SIM USDT Tier">
+              <option value="stack_audit_pack">$0.99 — Stack Audit Pack (One-off)</option>
+              <option value="pro_monthly">$2.99/mo — Pro Monthly (30d)</option>
+              <option value="team_desk_monthly">$14.99/mo — Team Desk (30d)</option>
+              <option value="weekly_floor_radar" selected>$19 USDT/wk — Weekly Floor-Price Radar (7d Research)</option>
+              <option value="single_category_unlock">$29 USDT — Single-Category Floor Unlock (Research)</option>
+            </select>
+            <select id="usdtNetworkSelect" aria-label="Settlement Network">
+              <option value="BEP20" selected>USDT / USDC (BEP20 / BNB Smart Chain — Live Auto-Verify)</option>
+              <option value="BINANCE_PAY">Binance Pay (0-Fee Internal)</option>
+              <option value="SOL">USDT (SOL)</option>
+              <option value="TON">USDT (TON)</option>
+            </select>
+          </div>
+          <div class="mono" id="usdtSlipBox"></div>
+          <div class="subtitle" id="usdtMerchantNote" style="margin-top:6px;"></div>
+          <div class="cta-row">
+            <a class="btn-primary" id="btnBep20Checkout" href="https://xgbtxy.github.io/tip.html" target="_blank" rel="noopener noreferrer">前往官方 BEP20 USDT/USDC 收款页付款 (0-SIM 直付)</a>
+            <button class="btn-ton" id="btnCopyUsdtSlip" type="button">Copy Binance Pay / USDT Verification Slip</button>
+            <button class="btn-secondary" id="btnCopyGistComment" type="button">Copy Gist Verify Line</button>
+            <button class="btn-secondary" id="btnRefreshOrderId" type="button">New Order ID</button>
+            <a class="btn-secondary" id="btnGistSubmitEn" href="https://gist.github.com/xgbtxy/e70d49258febd0ff9c26bf10a20afe6b#comments" target="_blank" rel="noopener noreferrer">EN Gist Verify</a>
+            <a class="btn-secondary" id="btnGistSubmitZh" href="https://gist.github.com/xgbtxy/84af287e46d44eeb2a91a664ae6e7695#comments" target="_blank" rel="noopener noreferrer">中文 Gist 留单验真</a>
+          </div>
+          <div class="subtitle" id="bep20GuideBox" style="margin-top:8px; line-height:1.55;">
+            <strong>BEP20 0-SIM 3步闭环指引：</strong><br />
+            ① 选档位生成专属订单号 <code>TR-YYYYMMDD-XXXX</code> →
+            ② 打开官方 BEP20 收款页转入对应金额（USDT/USDC on BNB Smart Chain，免 Memo） →
+            ③ 将「订单号 + BSC TxHash」评论发至上方公开 Gist（免 TG 登录）或私信发回，链上自动核验后 60 秒交付。
+          </div>
+
+          <div id="bscSelfVerifySection" style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);">
+            <div>
+              <strong id="bscVerifyTitle">⚡ 3 秒链上自助验真并即时解锁</strong>
+              <span class="badge cheapest" id="bscVerifyBadge">0-Backend · BSC RPC</span>
+            </div>
+            <div class="subtitle" id="bscVerifySub" style="margin-top:4px;">
+              付款后粘贴 BSC TxHash（0x + 64位十六进制），浏览器直连 BSC 公共节点核验并 3 秒原地解锁完整《80/20 混合路由实战审计包》。
+            </div>
+            <div class="verify-input-row">
+              <input id="bscTxHashInput" class="tx-input" type="text" placeholder="0x... (64-hex BSC TxHash)" aria-label="BSC TxHash" spellcheck="false" autocomplete="off" />
+              <button class="btn-primary" id="btnVerifyBscSelfServe" type="button" style="flex:0 1 auto;">⚡ 3秒验真并解锁</button>
+            </div>
+            <div class="subtitle" id="bscVerifyStatus" style="margin-top:6px;"></div>
+          </div>
+
+          <div class="unlock-panel" id="unlockedAuditPack">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <strong id="unlockPackTitle">🔓 已解锁：《80/20 混合路由实战审计包》</strong>
+              <span class="badge cheapest" id="unlockTierBadge">VERIFIED</span>
+            </div>
+            <div class="subtitle" id="unlockMetaLine" style="margin-top:4px;"></div>
+
+            <div id="b2bDeliveryCredentialBox" class="ton-box" style="margin-top:8px; border-color:var(--gold); background:rgba(245,158,11,0.08);">
+              <div><strong id="b2bCredTitle">🏆 $19/$29+ 优先 B2B 情报交付凭据</strong></div>
+              <div class="mono" id="b2bCredBody"></div>
+              <div class="cta-row" style="margin-top:6px;">
+                <button class="btn-ton" id="btnCopyB2bCred" type="button">一键复制交付凭据 (发往 Gist / TG 60秒拿情报)</button>
+              </div>
+            </div>
+
+            <div style="margin-top:10px;">
+              <strong id="unlockTableTitle" style="font-size:0.84rem;">① 精确月/年省钱拆解表（基于当前滑块参数）</strong>
+              <div style="overflow-x:auto; margin-top:4px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th id="uColItem">Routing Strategy</th>
+                      <th class="num" id="uColMonthly">Monthly (USD)</th>
+                      <th class="num" id="uColAnnual">Annual (USD)</th>
+                      <th class="num" id="uColDelta">Savings</th>
+                    </tr>
+                  </thead>
+                  <tbody id="unlockBreakdownBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="margin-top:10px;">
+              <strong id="unlockCodeTitle" style="font-size:0.84rem;">② 生产可用 80/20 OpenAI-Compatible 智能路由代码模板</strong>
+              <div class="cta-row" style="margin-top:6px;">
+                <button class="btn-secondary" id="btnCopyPythonTpl" type="button">Copy Python Router</button>
+                <button class="btn-secondary" id="btnCopyNodeTpl" type="button">Copy Node.js Router</button>
+              </div>
+              <div class="subtitle" style="margin-top:6px;">Python (OpenAI SDK compatible):</div>
+              <pre class="code-block" id="unlockPythonCode"></pre>
+              <div class="subtitle" style="margin-top:6px;">Node.js (fetch / OpenAI-compatible):</div>
+              <pre class="code-block" id="unlockNodeCode"></pre>
+            </div>
+
+            <div style="margin-top:10px;">
+              <strong id="unlockChecklistTitle" style="font-size:0.84rem;">③ 5 大官方免费额度 &amp; 错峰实操落地 Checklist</strong>
+              <ul class="checklist" id="unlockChecklist"></ul>
+            </div>
+
+            <div class="cta-row" style="margin-top:10px;">
+              <button class="btn-primary" id="btnDownloadAuditMd" type="button">⬇ 下载完整 .md 审计报告</button>
+              <button class="btn-ton" id="btnDownloadAuditJson" type="button">⬇ 下载 .json 路由配置</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
+    <footer>
+      TokenRadar v2.1 · Official Public Docs Snapshot <span id="footerSnapDate">2026-12-06</span> · 0-SIM Web BEP20 + Direct TON + Stars (XTR) · <a href="https://xgbtxy.github.io/" target="_blank" rel="noopener noreferrer" style="color:var(--btn);">xgbtxy.github.io</a>
+      <div style="margin-top:6px;">
+        <strong>x402 M2M Paid API ($0.01 Base USDC/call):</strong>
+        <code>POST https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router</code>
+        · <a href="https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router?sample=true" target="_blank" rel="noopener noreferrer" style="color:var(--btn);">Free Sample (?sample=true)</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let OFFICIAL_MODELS = [
+      { id: "openai/gpt-4.1", provider: "OpenAI", name: "GPT-4.1", tier: "frontier", caps: ["coding", "reasoning", "general", "tool_use", "long_context"], inP: 2.00, outP: 8.00, cacheP: 0.50, batch: 50 },
+      { id: "openai/gpt-4.1-mini", provider: "OpenAI", name: "GPT-4.1 Mini", tier: "balanced", caps: ["coding", "general", "tool_use", "long_context"], inP: 0.40, outP: 1.60, cacheP: 0.10, batch: 50 },
+      { id: "openai/gpt-4.1-nano", provider: "OpenAI", name: "GPT-4.1 Nano", tier: "economy", caps: ["general", "tool_use", "long_context"], inP: 0.10, outP: 0.40, cacheP: 0.025, batch: 50 },
+      { id: "anthropic/claude-sonnet-4", provider: "Anthropic", name: "Claude Sonnet 4", tier: "frontier", caps: ["coding", "reasoning", "general", "tool_use"], inP: 3.00, outP: 15.00, cacheP: 0.30, batch: 50 },
+      { id: "anthropic/claude-haiku-3.5", provider: "Anthropic", name: "Claude 3.5 Haiku", tier: "balanced", caps: ["coding", "general", "tool_use"], inP: 0.80, outP: 4.00, cacheP: 0.08, batch: 50 },
+      { id: "google/gemini-2.5-pro", provider: "Google", name: "Gemini 2.5 Pro", tier: "frontier", caps: ["coding", "reasoning", "general", "tool_use", "long_context"], inP: 1.25, outP: 10.00, cacheP: 0.3125, batch: 50 },
+      { id: "google/gemini-2.5-flash", provider: "Google", name: "Gemini 2.5 Flash", tier: "economy", caps: ["coding", "reasoning", "general", "tool_use", "long_context"], inP: 0.15, outP: 0.60, cacheP: 0.0375, batch: 50 },
+      { id: "deepseek/deepseek-chat", provider: "DeepSeek", name: "DeepSeek V3 (Chat)", tier: "economy", caps: ["coding", "general", "tool_use"], inP: 0.27, outP: 1.10, cacheP: 0.07, batch: 0 },
+      { id: "deepseek/deepseek-reasoner", provider: "DeepSeek", name: "DeepSeek R1 (Reasoner)", tier: "balanced", caps: ["coding", "reasoning"], inP: 0.55, outP: 2.19, cacheP: 0.14, batch: 0 },
+      { id: "xai/grok-3-mini", provider: "xAI", name: "Grok 3 Mini", tier: "balanced", caps: ["coding", "reasoning", "general", "tool_use"], inP: 0.30, outP: 0.50, cacheP: 0.075, batch: 0 },
+      { id: "groq/llama-3.3-70b-versatile", provider: "Groq", name: "Llama 3.3 70B Versatile", tier: "balanced", caps: ["general", "coding", "tool_use"], inP: 0.59, outP: 0.79, cacheP: 0.59, batch: 50 },
+      { id: "openrouter/qwen3-coder-480b", provider: "OpenRouter", name: "Qwen3 Coder 480B (Routed)", tier: "balanced", caps: ["coding", "tool_use", "long_context"], inP: 0.30, outP: 1.20, cacheP: 0.15, batch: 0 }
+    ];
+
+    let FREE_CREDITS = [
+      {
+        id: "openai/data-sharing-free-tokens",
+        provider: "OpenAI",
+        program_name: "OpenAI API Data Sharing (10M Tokens/Day)",
+        credit_type: "free_daily_tokens",
+        monthly_credit_usd: 0,
+        daily_free_tokens_m: 10.0,
+        discount_pct: 100.0,
+        max_discount_pct: 100.0,
+        eligible_model_ids: ["openai/gpt-4.1-mini", "openai/gpt-4.1-nano", "openai/gpt-4.1"],
+        requirements: "Opt into official OpenAI API evaluation data-sharing in Organization Settings (non-sensitive dev/eval traffic).",
+        official_docs_url: "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai"
+      },
+      {
+        id: "xai/data-sharing-monthly-credit",
+        provider: "xAI",
+        program_name: "xAI API Data Sharing ($150/mo Credit)",
+        credit_type: "monthly_usd_credit",
+        monthly_credit_usd: 150.0,
+        daily_free_tokens_m: 0,
+        discount_pct: 0,
+        max_discount_pct: 0,
+        eligible_model_ids: ["xai/grok-3-mini"],
+        requirements: "Enable official xAI API data-sharing toggle after minimum $5 historical spend.",
+        official_docs_url: "https://docs.x.ai/docs/data-sharing"
+      },
+      {
+        id: "google/ai-studio-free-tier",
+        provider: "Google",
+        program_name: "Google AI Studio Free Tier",
+        credit_type: "free_daily_tokens",
+        monthly_credit_usd: 0,
+        daily_free_tokens_m: 1.5,
+        discount_pct: 100.0,
+        max_discount_pct: 100.0,
+        eligible_model_ids: ["google/gemini-2.5-flash", "google/gemini-2.5-pro"],
+        requirements: "Official Google AI Studio API key under free-tier RPM/RPD quotas.",
+        official_docs_url: "https://ai.google.dev/gemini-api/docs/pricing"
+      },
+      {
+        id: "aws/activate-bedrock-claude-credits",
+        provider: "Anthropic",
+        program_name: "AWS Activate Startup Credits (Bedrock Claude)",
+        credit_type: "startup_grant_usd",
+        monthly_credit_usd: 1000.0,
+        daily_free_tokens_m: 0,
+        discount_pct: 0,
+        max_discount_pct: 0,
+        eligible_model_ids: ["anthropic/claude-sonnet-4", "anthropic/claude-haiku-3.5"],
+        requirements: "Approved AWS Activate Founders ($1K) or Portfolio (up to $100K) credits redeemable on Amazon Bedrock.",
+        official_docs_url: "https://aws.amazon.com/activate/"
+      },
+      {
+        id: "deepseek/off-peak-discount",
+        provider: "DeepSeek",
+        program_name: "DeepSeek Off-Peak API Window (50-75% Off)",
+        credit_type: "off_peak_discount",
+        monthly_credit_usd: 0,
+        daily_free_tokens_m: 0,
+        discount_pct: 50.0,
+        max_discount_pct: 75.0,
+        eligible_model_ids: ["deepseek/deepseek-chat", "deepseek/deepseek-reasoner"],
+        requirements: "Run async workloads during official UTC 16:30-00:30 window (50% off V3, 75% off R1).",
+        official_docs_url: "https://api-docs.deepseek.com/quick_start/pricing"
+      }
+    ];
+
+    let PLAN_META = {
+      pro_monthly: { label: "Pro Monthly (30d)", xtr: 250, usd: 2.99, ton: 1.0 },
+      stack_audit_pack: { label: "Stack Audit Pack", xtr: 75, usd: 0.99, ton: 0.33 },
+      team_desk_monthly: { label: "Team Desk (30d)", xtr: 1200, usd: 14.99, ton: 5.0 }
+    };
+
+    const I18N = {
+      en: {
+        title: "TokenRadar v2.1 — AI Cost-Guard",
+        sub: "Official 5-Model API Pricing & Free Credits (2026-12-06) · 0-SIM Web + Stars XTR + Direct TON",
+        tabCalc: "5-Model Router",
+        tabCredits: "Official Free Credits",
+        tabBenchmark: "Market Benchmark Demo",
+        tabCheckout: "0-SIM Checkout",
+        inLabel: "Monthly Input (M tokens)",
+        outLabel: "Monthly Output (M tokens)",
+        cacheLabel: "Prompt Cache Hit (%)",
+        compLabel: "Context Compression (%)",
+        batchLabel: "Batch API (-50% where supported)",
+        hybridTitle: "Hybrid 80/20 Routing Savings",
+        shareTitle: "Share Your Verified Savings Stack",
+        creditsHeading: "Verified Official White-Hat Free Credits & Off-Peak Programs",
+        creditsSub: "100% official vendor programs (OpenAI, xAI, Google AI Studio, AWS Activate Bedrock, DeepSeek Off-Peak). Zero gray-market accounts.",
+        benchHeading: "Anonymized Market Spread Benchmark Demo (Research Consulting Only)",
+        benchSub: "Strictly separated from Official Public API Pricing. Aggregated stats from 956 shops · 133 direct sources · 768 live quotes · 22/50 curated batch (2026-12-06, 0 usernames, 0 private domains).",
+        ctaTitle: "Sovereign Dual-Rail Checkout: 0-SIM Web TON + Telegram Stars (XTR)",
+        checkoutSub: "Works in standalone browsers (0-SIM pseudonymous web ID) or inside Telegram. Settle via Direct TON (0% IAP) or Binance Pay / USDT.",
+        cnRailNote: "100% CN-compatible sovereign rails only (CN-blocked card MoRs excluded). Supports 0-SIM standalone Web TON, Binance Pay / USDT, and Telegram Stars.",
+        verifyTonBtn: "I Paid — Verify Automatically",
+        ctaDesc: "Tip: deterministic AST/log compression (e.g. open-source xgbtxy/ap) cuts agent input tokens 40-70% before hitting paid APIs.",
+        proBtn: "Quick Stars Pro · 250 ★ / 30d",
+        auditBtn: "Quick Audit Pack · 75 ★",
+        copyBtn: "Copy Savings Summary",
+        calcCtaBtn: "Get $0.99 Stack Audit / $19/wk Radar (0-SIM BEP20 USDT) →",
+        copyGistBtn: "Copy Gist Verify Line",
+        usdtSlipTitle: "0-SIM Instant USDT & Binance Pay Order Slip Generator",
+        bep20CheckoutBtn: "Pay via Official BEP20 USDT/USDC Page (0-SIM Direct)",
+        bep20GuideHtml: "<strong>BEP20 0-SIM 3-Step Closed-Loop Guide:</strong><br />① Select tier to generate order ID <code>TR-YYYYMMDD-XXXX</code> → ② Open official BEP20 page &amp; send exact amount (USDT/USDC on BNB Smart Chain, no Memo needed) → ③ Post 「Order ID + BSC TxHash」 in the public Gist comments above (no Telegram needed) or DM for 60s delivery after on-chain verification.",
+        colModel: "Official Model",
+        colRate: "In / Out ($/1M)",
+        colOpt: "Est. Monthly",
+        colSave: "Saved",
+        bscVerifyTitle: "⚡ 3-Second On-Chain Self-Verify & Instant Unlock",
+        bscVerifySub: "Paste your BSC TxHash (0x + 64 hex chars) after payment. Your browser queries public BSC RPC nodes directly and unlocks the full 80/20 Hybrid Routing Audit Pack in-place.",
+        bscVerifyBtn: "⚡ Verify & Unlock (3s)",
+        unlockPackTitle: "🔓 Unlocked: 80/20 Hybrid Routing Audit Pack",
+        b2bCredTitle: "🏆 $19/$29+ Priority B2B Intelligence Delivery Credential",
+        btnCopyB2bCred: "Copy Delivery Credential (Send to Gist / TG for 60s Intel)",
+        unlockTableTitle: "① Monthly & Annual Savings Breakdown (Live Slider Params)",
+        unlockCodeTitle: "② Production-Ready 80/20 OpenAI-Compatible Smart Router Templates",
+        unlockChecklistTitle: "③ 5 Official Free-Credits & Off-Peak Execution Checklist",
+        btnDownloadAuditMd: "⬇ Download Full .md Audit Report",
+        btnDownloadAuditJson: "⬇ Download .json Router Config"
+      },
+      zh: {
+        title: "TokenRadar v2.1 — AI 成本守卫",
+        sub: "官方五模型公开定价与免费额度雷达 (2026-12-06) · 0-SIM 网页直付 + Stars + 直连 TON",
+        tabCalc: "五模型路由测算",
+        tabCredits: "官方免费额度",
+        tabBenchmark: "脱敏市场基准 Demo",
+        tabCheckout: "0-SIM / TON 结算",
+        inLabel: "月输入量 (百万 Token)",
+        outLabel: "月输出量 (百万 Token)",
+        cacheLabel: "Prompt 缓存命中率 (%)",
+        compLabel: "上下文压缩率 (%)",
+        batchLabel: "启用官方 Batch API（支持机型立减 50%）",
+        hybridTitle: "80/20 混合路由月省测算",
+        shareTitle: "一键分享你的省钱架构测算",
+        creditsHeading: "官方白帽免费额度与错峰折扣计划（零灰产账号）",
+        creditsSub: "仅收录官方公开计划：OpenAI 数据共享 10M/日、xAI $150/月、Google AI Studio 免费层、AWS Activate Bedrock、DeepSeek 错峰 50-75%。",
+        benchHeading: "100% 脱敏市场价差基准 Demo（纯调研核验咨询）",
+        benchSub: "与官方公开 API 定价严格区隔：基于 956 家店 · 133 家直供源 · 768 条实时价 · 22/50 精品批次聚合统计（2026-12-06，0 个店铺用户名，0 个私仓域名）。",
+        ctaTitle: "主权双轨结算：0-SIM 独立网页 TON 直付 + Telegram Stars",
+        checkoutSub: "无需 Telegram 登录或海外信用卡：独立浏览器自动分配无 PII 伪匿名买家 ID，支持 Direct TON（0% 抽成）与币安 Pay / USDT 单据生成。",
+        cnRailNote: "100% 支持中国大陆创作者主权结算（已排除封禁 CN 的海外卡收单平台），支持 0-SIM 独立网页 TON、币安 Pay / USDT 与 Telegram Stars。",
+        verifyTonBtn: "我已付款 — 一键自动核验",
+        ctaDesc: "提示：结合开源确定性 AST/日志压缩（如 xgbtxy/ap）可先削减 40-70% 冗余输入 Token。",
+        proBtn: "快捷 Stars 订阅 Pro · 250 ★ / 30天",
+        auditBtn: "单次架构省钱审计 · 75 ★",
+        copyBtn: "复制省钱报告摘要",
+        calcCtaBtn: "解锁 $0.99 架构审计 / $19周报 / $29 极速卡 (0-SIM BEP20) →",
+        copyGistBtn: "复制 Gist 验真留言模板",
+        usdtSlipTitle: "0-SIM 极速 USDT & 币安 Pay 下单单据生成器",
+        bep20CheckoutBtn: "前往官方 BEP20 USDT/USDC 收款页付款 (0-SIM 直付)",
+        bep20GuideHtml: "<strong>BEP20 0-SIM 3步闭环指引：</strong><br />① 选档位生成专属订单号 <code>TR-YYYYMMDD-XXXX</code> → ② 打开官方 BEP20 收款页转入对应金额（USDT/USDC on BNB Smart Chain，免 Memo） → ③ 将「订单号 + BSC TxHash」评论发至上方公开 Gist（免 TG 登录）或私信发回，链上自动核验后 60 秒交付。",
+        colModel: "官方模型",
+        colRate: "输入/输出 ($/1M)",
+        colOpt: "月估算费用",
+        colSave: "已节省",
+        bscVerifyTitle: "⚡ 3 秒链上自助验真并即时解锁",
+        bscVerifySub: "付款后粘贴 BSC TxHash（0x + 64位十六进制），浏览器直连 BSC 公共节点核验并 3 秒原地解锁完整《80/20 混合路由实战审计包》。",
+        bscVerifyBtn: "⚡ 3秒验真并解锁",
+        unlockPackTitle: "🔓 已解锁：《80/20 混合路由实战审计包》",
+        b2bCredTitle: "🏆 $19/$29+ 优先 B2B 情报交付凭据",
+        btnCopyB2bCred: "一键复制交付凭据 (发往 Gist / TG 60秒拿情报)",
+        unlockTableTitle: "① 精确月/年省钱拆解表（基于当前滑块参数）",
+        unlockCodeTitle: "② 生产可用 80/20 OpenAI-Compatible 智能路由代码模板",
+        unlockChecklistTitle: "③ 5 大官方免费额度 & 错峰实操落地 Checklist",
+        btnDownloadAuditMd: "⬇ 下载完整 .md 审计报告",
+        btnDownloadAuditJson: "⬇ 下载 .json 路由配置"
+      }
+    };
+
+    const USDT_TIER_ORDER = [
+      "stack_audit_pack",
+      "pro_monthly",
+      "team_desk_monthly",
+      "weekly_floor_radar",
+      "single_category_unlock"
+    ];
+
+    let USDT_PLANS = {
+      stack_audit_pack: { code: "stack_audit_pack", title: "Stack Audit Pack (One-off)", usd: 0.99, cycle: "one_off" },
+      pro_monthly: { code: "pro_monthly", title: "Pro Monthly (30d)", usd: 2.99, cycle: "30d" },
+      team_desk_monthly: { code: "team_desk_monthly", title: "Team Desk (30d)", usd: 14.99, cycle: "30d" },
+      weekly_floor_radar: { code: "weekly_floor_radar", title: "Weekly Floor-Price Radar (7d Research)", usd: 19.00, cycle: "7d" },
+      single_category_unlock: { code: "single_category_unlock", title: "Single-Category Floor Unlock (Research)", usd: 29.00, cycle: "one_off" }
+    };
+
+    let lang = (typeof navigator !== "undefined" && /^zh\b/i.test(navigator.language || "")) ? "zh" : "en";
+    if (Array.isArray(window.__TOKENRADAR_EMBEDDED_MODELS__) && window.__TOKENRADAR_EMBEDDED_MODELS__.length) {
+      OFFICIAL_MODELS = window.__TOKENRADAR_EMBEDDED_MODELS__;
+    }
+    const footerDateEl = document.getElementById("footerSnapDate");
+    if (footerDateEl && window.__TOKENRADAR_EMBEDDED_SNAPSHOT_DATE__) {
+      footerDateEl.textContent = window.__TOKENRADAR_EMBEDDED_SNAPSHOT_DATE__;
+    }
+    let activeProvider = "all";
+    let selectedPlan = "pro_monthly";
+    let latestShareText = "";
+    let lastMemoText = "";
+    let lastUsdtSlipText = "";
+    let botUsername = "";
+    let merchantUsdtNote = "";
+    let currentOrderId = "";
+    let cachedMerchantBep20 = "";
+    let unlockedAuditState = null;
+
+    const BSC_RPC_URLS = [
+      "https://bsc-rpc.publicnode.com",
+      "https://bsc-dataseed.binance.org",
+      "https://bsc-dataseed1.defibit.io"
+    ];
+    const ERC20_TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+    const BSC_STABLECOIN_CONTRACTS = {
+      "0x55d398326f99059ff775485246999027b3197955": "USDT",
+      "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d": "USDC"
+    };
+    const DECIMALS_18 = 1000000000000000000n;
+    const MIN_AUDIT_WEI = 990000000000000000n;
+
+    function getTg() {
+      return window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    }
+    if (getTg()) {
+      getTg().ready();
+      getTg().expand();
+    }
+
+    function getOrCreateWebBuyerId() {
+      const storageKey = "tokenradar_web_buyer_id";
+      try {
+        const existing = window.localStorage ? window.localStorage.getItem(storageKey) : null;
+        if (existing && /^web_[A-Za-z0-9_-]{8,48}$/.test(existing)) {
+          return existing;
+        }
+      } catch (_e) {}
+
+      let hex = "";
+      if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+        const bytes = new Uint8Array(6);
+        window.crypto.getRandomValues(bytes);
+        hex = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+      } else {
+        hex = Math.floor(Math.random() * 0xffffffffffff).toString(16).padStart(12, "0").slice(0, 12);
+      }
+      const created = `web_${hex}`;
+      try {
+        if (window.localStorage) window.localStorage.setItem(storageKey, created);
+      } catch (_e) {}
+      return created;
+    }
+
+    function getActiveBuyerContext() {
+      const tg = getTg();
+      const rawTgUid = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : null;
+      const hasRealTelegramUser = typeof rawTgUid === "number" && Number.isInteger(rawTgUid) && rawTgUid > 0;
+      if (hasRealTelegramUser) {
+        return { mode: "telegram", user_id: rawTgUid, web_buyer_id: null };
+      }
+      return { mode: "web", user_id: null, web_buyer_id: getOrCreateWebBuyerId() };
+    }
+
+    function generateOrderId() {
+      const now = new Date();
+      const y = now.getUTCFullYear();
+      const m = String(now.getUTCMonth() + 1).padStart(2, "0");
+      const d = String(now.getUTCDate()).padStart(2, "0");
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let suffix = "";
+      for (let i = 0; i < 4; i++) {
+        suffix += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return `TR-${y}${m}${d}-${suffix}`;
+    }
+
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function calcCost(m, inM, outM, cachePct, compPct, useBatch) {
+      const base = inM * m.inP + outM * m.outP;
+      const effIn = inM * (1 - compPct / 100);
+      const cachedIn = effIn * (cachePct / 100);
+      const rawIn = (effIn - cachedIn) * m.inP + cachedIn * m.cacheP;
+      const rawOut = outM * m.outP;
+      const mult = useBatch ? (1 - m.batch / 100) : 1;
+      const opt = (rawIn + rawOut) * mult;
+      const save = Math.max(0, base - opt);
+      const pct = base > 0 ? (save / base * 100) : 0;
+      return { base, opt, save, pct };
+    }
+
+    function setTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `panel-${tabName}`);
+      });
+    }
+
+    function renderCredits(inM, outM, cachePct) {
+      const container = document.getElementById("creditsList");
+      const totalM = inM + outM;
+      const byId = Object.fromEntries(OFFICIAL_MODELS.map(m => [m.id, m]));
+      const cards = FREE_CREDITS.map(prog => {
+        const model = (prog.eligible_model_ids || []).map(id => byId[id]).find(Boolean);
+        if (!model) return "";
+        const base = calcCost(model, inM, outM, cachePct, 0, false).opt;
+        let eff = base;
+        if (prog.credit_type === "free_daily_tokens") {
+          const freeM = (prog.daily_free_tokens_m || 0) * 30;
+          eff = totalM > 0 ? base * Math.max(0, (totalM - freeM) / totalM) : 0;
+        } else if (prog.credit_type === "monthly_usd_credit" || prog.credit_type === "startup_grant_usd") {
+          eff = Math.max(0, base - (prog.monthly_credit_usd || 0));
+        } else if (prog.credit_type === "off_peak_discount") {
+          const disc = model.id.includes("reasoner") ? (prog.max_discount_pct || 75) : (prog.discount_pct || 50);
+          eff = base * (1 - 0.5 * (disc / 100));
+        }
+        const saved = Math.max(0, base - eff);
+        const effPer1m = totalM > 0 ? (eff / totalM) : 0;
+        const docsUrl = prog.official_docs_url && prog.official_docs_url.startsWith("https://")
+          ? prog.official_docs_url : "#";
+        return `
+          <div class="credit-item">
+            <div class="credit-head">
+              <div>
+                <strong>${escHtml(prog.program_name)}</strong>
+                <span class="badge">${escHtml(prog.provider)}</span>
+              </div>
+              <div class="credit-save">-$${saved.toFixed(2)}/mo</div>
+            </div>
+            <div class="credit-meta">
+              ${escHtml(model.name)}: $${base.toFixed(2)} -> <strong>$${eff.toFixed(2)}/mo</strong> ($${effPer1m.toFixed(3)}/1M eff)
+            </div>
+            <div class="credit-meta" style="margin-top:3px;">${escHtml(prog.requirements || "")}</div>
+            <div style="margin-top:4px;">
+              <a class="credit-link" href="${escHtml(docsUrl)}" target="_blank" rel="noopener">Official Docs -></a>
+            </div>
+          </div>
+        `;
+      }).join("");
+      container.innerHTML = cards;
+    }
+
+    function updatePlanButtons() {
+      const meta = PLAN_META[selectedPlan] || PLAN_META.pro_monthly;
+      document.getElementById("btnPayStars").textContent =
+        lang === "zh"
+          ? `Telegram Stars 支付 · ${meta.xtr.toLocaleString()} ★`
+          : `Pay via Telegram Stars · ${meta.xtr.toLocaleString()} ★`;
+      document.getElementById("btnPayTon").textContent =
+        lang === "zh"
+          ? `直连 TON / Tonkeeper · ${meta.ton} TON (0% 抽成)`
+          : `Pay Direct via TON / Tonkeeper · ${meta.ton} TON`;
+    }
+
+    function render() {
+      const inM = Number(document.getElementById("inSlider").value);
+      const outM = Number(document.getElementById("outSlider").value);
+      const cachePct = Number(document.getElementById("cacheSlider").value);
+      const compPct = Number(document.getElementById("compSlider").value);
+      const useBatch = document.getElementById("batchToggle").checked;
+      const cap = document.getElementById("capFilter").value;
+
+      document.getElementById("inVal").textContent = `${inM}M`;
+      document.getElementById("outVal").textContent = `${outM}M`;
+      document.getElementById("cacheVal").textContent = `${cachePct}%`;
+      document.getElementById("compVal").textContent = `${compPct}%`;
+
+      const filtered = OFFICIAL_MODELS.filter(m =>
+        (cap === "all" || m.caps.includes(cap)) &&
+        (activeProvider === "all" || m.provider === activeProvider)
+      );
+      const rows = filtered.map(m => ({ m, c: calcCost(m, inM, outM, cachePct, compPct, useBatch) }))
+        .sort((a, b) => a.c.opt - b.c.opt);
+
+      const tbody = document.getElementById("resultsBody");
+      tbody.innerHTML = rows.map((r, i) => {
+        const label = r.m.name.toLowerCase().startsWith(r.m.provider.toLowerCase()) ? r.m.name : `${r.m.provider} ${r.m.name}`;
+        return `
+        <tr>
+          <td>
+            <strong>${escHtml(label)}</strong>
+            ${i === 0 ? '<span class="badge cheapest">CHEAPEST</span>' : `<span class="badge">${escHtml(r.m.tier)}</span>`}
+          </td>
+          <td class="num">$${r.m.inP.toFixed(2)} / $${r.m.outP.toFixed(2)}</td>
+          <td class="num"><strong>$${r.c.opt.toFixed(2)}</strong></td>
+          <td class="num">-${r.c.pct.toFixed(1)}%</td>
+        </tr>
+      `;
+      }).join("");
+
+      const scope = filtered.length ? filtered : OFFICIAL_MODELS;
+      const frontiers = scope.filter(m => m.tier === "frontier");
+      const routines = scope.filter(m => m.tier !== "frontier");
+      const topFrontier = (frontiers.length ? frontiers : scope).slice().sort((a, b) => (b.inP * 0.75 + b.outP * 0.25) - (a.inP * 0.75 + a.outP * 0.25))[0];
+      const topRoutine = (routines.length ? routines : scope).slice().sort((a, b) => (a.inP * 0.75 + a.outP * 0.25) - (b.inP * 0.75 + b.outP * 0.25))[0];
+
+      if (topFrontier && topRoutine) {
+        const pureF = calcCost(topFrontier, inM, outM, 0, 0, false).opt;
+        const hyb = calcCost(topRoutine, inM * 0.8, outM * 0.8, cachePct, compPct, useBatch).opt
+          + calcCost(topFrontier, inM * 0.2, outM * 0.2, cachePct, compPct, useBatch).opt;
+        const saved = Math.max(0, pureF - hyb);
+        const pct = pureF > 0 ? (saved / pureF * 100) : 0;
+        document.getElementById("hybridDesc").textContent = `80% ${topRoutine.name} + 20% ${topFrontier.name}`;
+        document.getElementById("hybridSavings").textContent = `-$${saved.toFixed(2)}/mo (-${pct.toFixed(1)}%)`;
+        document.getElementById("hybridMeta").textContent = `Hybrid $${hyb.toFixed(2)} vs Pure Frontier $${pureF.toFixed(2)}`;
+
+        latestShareText = lang === "zh"
+          ? `TokenRadar v2.1 实测：${inM}M 输入/${outM}M 输出（${cachePct}% 缓存 + ${compPct}% 压缩），80% ${topRoutine.name} + 20% ${topFrontier.name} 仅需 $${hyb.toFixed(2)}/月（对比全量旗舰立省 $${saved.toFixed(2)}/月，-${pct.toFixed(1)}%）。仅基于官方公开 API 定价！`
+          : `TokenRadar v2.1 routing audit: ${inM}M in / ${outM}M out (${cachePct}% cache + ${compPct}% compression) -> 80% ${topRoutine.name} + 20% ${topFrontier.name} = $${hyb.toFixed(2)}/mo vs $${pureF.toFixed(2)} pure frontier (save $${saved.toFixed(2)}/mo, -${pct.toFixed(1)}%). Official public API pricing only.`;
+        const encoded = encodeURIComponent(latestShareText);
+        const isStaticDemo = Boolean(window.__TOKENRADAR_STATIC_DEMO__);
+        const btnShareTgEl = document.getElementById("btnShareTg");
+        if (isStaticDemo) {
+          btnShareTgEl.style.display = "none";
+          btnShareTgEl.setAttribute("href", "#");
+        } else {
+          btnShareTgEl.style.display = "";
+          const shareTargetUrl = botUsername ? `#` : "#";
+          btnShareTgEl.href = `#`;
+        }
+        document.getElementById("btnShareX").href = `https://x.com/intent/tweet?text=${encoded}`;
+      }
+
+      renderCredits(inM, outM, cachePct);
+      updatePlanButtons();
+      renderUsdtSlip();
+      if (unlockedAuditState) {
+        renderUnlockedAuditPack(unlockedAuditState);
+      }
+    }
+
+    function renderUsdtSlip() {
+      const tierEl = document.getElementById("usdtTierSelect");
+      const netEl = document.getElementById("usdtNetworkSelect");
+      if (!tierEl || !netEl) return;
+      const tierCode = tierEl.value || "weekly_floor_radar";
+      const plan = USDT_PLANS[tierCode] || USDT_PLANS.weekly_floor_radar;
+      const network = netEl.value || "BINANCE_PAY";
+      if (!currentOrderId) currentOrderId = generateOrderId();
+
+      const buyerCtx = getActiveBuyerContext();
+      const buyerTag = buyerCtx.mode === "telegram" ? `tg_${buyerCtx.user_id}` : buyerCtx.web_buyer_id;
+      const badgeEl = document.getElementById("webBuyerBadge");
+      if (badgeEl) badgeEl.textContent = buyerTag;
+
+      const tierValEl = document.getElementById("usdtTierVal");
+      if (tierValEl) tierValEl.textContent = `$${plan.usd.toFixed(2)} USDT · ${plan.title}`;
+
+      const isStaticDemo = Boolean(window.__TOKENRADAR_STATIC_DEMO__);
+      const gistVerifyUrl = lang === "zh"
+        ? "https://gist.github.com/xgbtxy/84af287e46d44eeb2a91a664ae6e7695#comments"
+        : "https://gist.github.com/xgbtxy/e70d49258febd0ff9c26bf10a20afe6b#comments";
+      const noteLine = merchantUsdtNote
+        ? `Destination Note: ${merchantUsdtNote}`
+        : (isStaticDemo
+            ? `PAY_URL: https://xgbtxy.github.io/tip.html (BEP20 USDT/USDC on BNB Smart Chain, no Memo)\nVERIFY_COMMENT: Post ORDER_ID + BSC TxHash (0x...) -> ${gistVerifyUrl}`
+            : "Destination Note: [Configure MERCHANT_USDT_NOTE in .env — no hardcoded wallet]");
+
+      const slipLines = [
+        `ORDER_ID: ${currentOrderId}`,
+        `BUYER_KEY: ${buyerTag}`,
+        `TIER: ${plan.code} ($${plan.usd.toFixed(2)} USDT / ${plan.cycle})`,
+        `RAIL: ${network}`,
+        `SCOPE: Pure research & verification consulting (no account sales, no black-card)`,
+        noteLine
+      ];
+      lastUsdtSlipText = slipLines.join("\n");
+      const slipBox = document.getElementById("usdtSlipBox");
+      if (slipBox) slipBox.textContent = lastUsdtSlipText;
+
+      const noteEl = document.getElementById("usdtMerchantNote");
+      if (noteEl) {
+        noteEl.textContent = merchantUsdtNote
+          ? (lang === "zh" ? `已配置收款备注：${merchantUsdtNote}` : `Configured merchant note: ${merchantUsdtNote}`)
+          : (isStaticDemo
+              ? (lang === "zh"
+                  ? "实时 0-SIM 收款通道已就绪：点击下方按钮打开官方 BEP20 收款页（免硬编码地址），付款后回传订单号 + BSC TxHash 即可自动链上核验。"
+                  : "Live 0-SIM BEP20 checkout active: open the official BEP20 page below (no hardcoded wallet), then post your Order ID + BSC TxHash on the Gist for automated on-chain verification.")
+              : (lang === "zh"
+                  ? "未硬编码真实钱包地址或二维码；如需展示收款备注，请在 .env 中显式配置可选变量 MERCHANT_USDT_NOTE。"
+                  : "No hardcoded wallet address or QR code. Set optional MERCHANT_USDT_NOTE in .env to display your payout note."));
+      }
+    }
+
+    function requestStarsPlan(planCode, amountXtr) {
+      const tg = getTg();
+      const payload = JSON.stringify({ action: "create_stars_invoice", plan_code: planCode, currency: "XTR", amount_xtr: amountXtr });
+      if (tg && typeof tg.sendData === "function") {
+        tg.sendData(payload);
+        document.getElementById("toastMsg").textContent = `Sent ${planCode} (${amountXtr} XTR) Stars request to TokenRadar bot.`;
+      } else {
+        document.getElementById("toastMsg").textContent = `Standalone preview: in Telegram this opens a native ${amountXtr} ★ (${planCode}) Stars invoice.`;
+      }
+    }
+
+    async function requestTonIntent(planCode) {
+      const box = document.getElementById("tonIntentBox");
+      const meta = PLAN_META[planCode] || PLAN_META.pro_monthly;
+      const tonkeeperEl = document.getElementById("tonkeeperLink");
+      const tonDeepEl = document.getElementById("tonDeepLink");
+      const copyMemoEl = document.getElementById("btnCopyMemo");
+      const verifyAutoEl = document.getElementById("btnVerifyTonAuto");
+
+      const buyerCtx = getActiveBuyerContext();
+      const bodyPayload = buyerCtx.mode === "telegram"
+        ? { plan_code: planCode, user_id: buyerCtx.user_id }
+        : { plan_code: planCode, web_buyer_id: buyerCtx.web_buyer_id };
+
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        try {
+          const resp = await fetch("/api/ton/intent", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(bodyPayload)
+          });
+          const data = await resp.json();
+          if (resp.ok && data.ok) {
+            lastMemoText = data.memo;
+            tonkeeperEl.style.display = "";
+            tonDeepEl.style.display = "";
+            copyMemoEl.style.display = "";
+            verifyAutoEl.style.display = "";
+            document.getElementById("tonBoxAmount").textContent =
+              `${data.plan_title}: ${data.amount_ton} TON ($${data.usd_price.toFixed(2)} @ $${data.ton_usd_rate.toFixed(2)}/TON) · [${data.buyer_namespace || buyerCtx.mode}: ${data.user_key || buyerCtx.web_buyer_id || buyerCtx.user_id}]`;
+            document.getElementById("tonBoxMemo").textContent = `Memo: ${data.memo}`;
+            tonkeeperEl.href = data.tonkeeper_url;
+            tonDeepEl.href = data.ton_deep_link;
+            box.classList.add("visible");
+            document.getElementById("toastMsg").textContent = `Signed TON intent generated for ${planCode} (${buyerCtx.mode}).`;
+            return;
+          }
+          document.getElementById("toastMsg").textContent = data.error || "Direct TON checkout unavailable; use 0-SIM USDT Order Slip below.";
+        } catch (_err) {
+          // Fall through to Telegram WebApp sendData or offline static preview
+        }
+      }
+
+      const tg = getTg();
+      if (buyerCtx.mode === "telegram" && tg && typeof tg.sendData === "function") {
+        tg.sendData(JSON.stringify({ action: "create_ton_intent", plan_code: planCode }));
+        document.getElementById("toastMsg").textContent = `Requested live signed TON checkout for ${planCode} from TokenRadar bot.`;
+        return;
+      }
+
+      lastMemoText = "";
+      tonkeeperEl.style.display = "none";
+      tonDeepEl.style.display = "none";
+      copyMemoEl.style.display = "none";
+      verifyAutoEl.style.display = "none";
+      tonkeeperEl.removeAttribute("href");
+      tonDeepEl.removeAttribute("href");
+      document.getElementById("tonBoxAmount").textContent =
+        lang === "zh"
+          ? `离线静态 Demo 模式（买方 ID: ${buyerCtx.web_buyer_id}）：${meta.label} 需 ${meta.ton} TON ($${meta.usd.toFixed(2)})。部署或启动 TokenRadar HTTP 服务后即可一键生成链上签名付款链接；当前可直接使用下方 0-SIM USDT / 币安 Pay 下单单据！`
+          : `Offline static demo (Buyer ID: ${buyerCtx.web_buyer_id}): ${meta.label} is ${meta.ton} TON ($${meta.usd.toFixed(2)}). Serve via TokenRadar HTTP backend for live on-chain TON links, or use the 0-SIM USDT / Binance Pay Slip Generator below right now.`;
+      document.getElementById("tonBoxMemo").textContent = `0-SIM Web Buyer ID: ${buyerCtx.web_buyer_id}`;
+      box.classList.add("visible");
+      document.getElementById("toastMsg").textContent =
+        lang === "zh"
+          ? "离线静态模式已就绪：请使用下方 0-SIM USDT / 币安 Pay 单据生成器。"
+          : "Offline static demo: use the 0-SIM USDT / Binance Pay Order Slip below.";
+    }
+
+    async function verifyTonPaymentAuto() {
+      const buyerCtx = getActiveBuyerContext();
+      const bodyPayload = buyerCtx.mode === "telegram"
+        ? { user_id: buyerCtx.user_id }
+        : { web_buyer_id: buyerCtx.web_buyer_id };
+
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        try {
+          const resp = await fetch("/api/ton/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(bodyPayload)
+          });
+          const data = await resp.json();
+          if (resp.ok && data.ok) {
+            document.getElementById("toastMsg").textContent = data.message || "TON payment verified!";
+            return;
+          }
+          document.getElementById("toastMsg").textContent = data.error || data.message || "Transfer not confirmed yet; wait ~5-15s and retry.";
+          return;
+        } catch (_err) {
+          // Fall back to hint when hosted statically
+        }
+      }
+      document.getElementById("toastMsg").textContent =
+        lang === "zh"
+          ? "当前为静态离线模式；启动 TokenRadar 后端后支持 0-SIM 网页端一键链上核验。"
+          : "Static offline mode: serve via TokenRadar HTTP backend for 1-click on-chain verification.";
+    }
+
+    async function hydrateFromServer() {
+      if (window.__TOKENRADAR_STATIC_DEMO__) return;
+      if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+      try {
+        const resp = await fetch("/api/snapshot");
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (typeof data.bot_username === "string" && data.bot_username.trim()) {
+          botUsername = data.bot_username.trim();
+        }
+        if (Array.isArray(data.models) && data.models.length) {
+          OFFICIAL_MODELS = data.models.map(m => ({
+            id: m.id,
+            provider: m.provider,
+            name: m.model_name,
+            tier: m.tier,
+            caps: m.capabilities || [],
+            inP: m.input_per_1m,
+            outP: m.output_per_1m,
+            cacheP: m.cached_input_per_1m,
+            batch: m.batch_discount_pct
+          }));
+        }
+        if (Array.isArray(data.free_credits_programs) && data.free_credits_programs.length) {
+          FREE_CREDITS = data.free_credits_programs;
+        }
+        if (data.payout_rails && data.payout_rails.ton_native && data.payout_rails.ton_native.plans) {
+          const plans = data.payout_rails.ton_native.plans;
+          for (const code of Object.keys(plans)) {
+            if (PLAN_META[code]) {
+              PLAN_META[code].ton = plans[code].amount_ton;
+              PLAN_META[code].usd = plans[code].usd_price;
+              PLAN_META[code].xtr = plans[code].stars_xtr;
+            }
+          }
+        }
+        if (data.payout_rails && data.payout_rails.usdt_binance_pay) {
+          const usdt = data.payout_rails.usdt_binance_pay;
+          if (typeof usdt.bep20_checkout_url === "string" && usdt.bep20_checkout_url.startsWith("https://")) {
+            const bep20Btn = document.getElementById("btnBep20Checkout");
+            if (bep20Btn) bep20Btn.href = usdt.bep20_checkout_url;
+          }
+          if (typeof usdt.merchant_usdt_note === "string") {
+            merchantUsdtNote = usdt.merchant_usdt_note.trim();
+          }
+          if (usdt.plans && typeof usdt.plans === "object") {
+            for (const code of Object.keys(usdt.plans)) {
+              const p = usdt.plans[code];
+              USDT_PLANS[code] = {
+                code,
+                title: p.title || code,
+                usd: Number(p.usd_price || 0),
+                cycle: p.billing_cycle || "one_off"
+              };
+            }
+          }
+        }
+        render();
+      } catch (_err) {
+        // Offline embedded fallback remains active
+      }
+    }
+
+    function applyLang() {
+      const dict = I18N[lang];
+      document.getElementById("titleText").textContent = dict.title;
+      document.getElementById("subText").textContent = dict.sub;
+      document.getElementById("tabCalcBtn").textContent = dict.tabCalc;
+      document.getElementById("tabCreditsBtn").textContent = dict.tabCredits;
+      document.getElementById("tabBenchmarkBtn").textContent = dict.tabBenchmark;
+      document.getElementById("tabCheckoutBtn").textContent = dict.tabCheckout;
+      document.getElementById("hybridTitle").textContent = dict.hybridTitle;
+      document.getElementById("shareTitle").textContent = dict.shareTitle;
+      document.getElementById("creditsHeading").textContent = dict.creditsHeading;
+      document.getElementById("creditsSub").textContent = dict.creditsSub;
+      document.getElementById("benchHeading").textContent = dict.benchHeading;
+      document.getElementById("benchSub").textContent = dict.benchSub;
+      document.getElementById("ctaTitle").textContent = dict.ctaTitle;
+      document.getElementById("checkoutSub").textContent = dict.checkoutSub;
+      document.getElementById("cnRailNote").textContent = dict.cnRailNote;
+      document.getElementById("btnVerifyTonAuto").textContent = dict.verifyTonBtn;
+      document.getElementById("ctaDesc").textContent = dict.ctaDesc;
+      document.getElementById("btnPro").textContent = dict.proBtn;
+      document.getElementById("btnAudit").textContent = dict.auditBtn;
+      document.getElementById("btnCopySummary").textContent = dict.copyBtn;
+      const calcCtaEl = document.getElementById("btnCalcToCheckout");
+      if (calcCtaEl && dict.calcCtaBtn) calcCtaEl.textContent = dict.calcCtaBtn;
+      const copyGistEl = document.getElementById("btnCopyGistComment");
+      if (copyGistEl && dict.copyGistBtn) copyGistEl.textContent = dict.copyGistBtn;
+      document.getElementById("usdtSlipTitle").textContent = dict.usdtSlipTitle;
+      const bep20BtnEl = document.getElementById("btnBep20Checkout");
+      if (bep20BtnEl && dict.bep20CheckoutBtn) bep20BtnEl.textContent = dict.bep20CheckoutBtn;
+      const bep20GuideEl = document.getElementById("bep20GuideBox");
+      if (bep20GuideEl && dict.bep20GuideHtml) bep20GuideEl.innerHTML = dict.bep20GuideHtml;
+      [
+        ["bscVerifyTitle", "bscVerifyTitle"],
+        ["bscVerifySub", "bscVerifySub"],
+        ["btnVerifyBscSelfServe", "bscVerifyBtn"],
+        ["unlockPackTitle", "unlockPackTitle"],
+        ["b2bCredTitle", "b2bCredTitle"],
+        ["btnCopyB2bCred", "btnCopyB2bCred"],
+        ["unlockTableTitle", "unlockTableTitle"],
+        ["unlockCodeTitle", "unlockCodeTitle"],
+        ["unlockChecklistTitle", "unlockChecklistTitle"],
+        ["btnDownloadAuditMd", "btnDownloadAuditMd"],
+        ["btnDownloadAuditJson", "btnDownloadAuditJson"]
+      ].forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        if (el && dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      render();
+    }
+
+    ["inSlider", "outSlider", "cacheSlider", "compSlider", "batchToggle", "capFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => setTab(btn.getAttribute("data-tab")));
+    });
+    document.getElementById("openCheckoutTop").addEventListener("click", () => setTab("checkout"));
+    document.querySelectorAll("#providerChips .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        activeProvider = chip.getAttribute("data-provider");
+        document.querySelectorAll("#providerChips .chip").forEach(c => c.classList.toggle("active", c === chip));
+        render();
+      });
+    });
+    document.querySelectorAll("#planGrid .plan-box").forEach(box => {
+      box.addEventListener("click", () => {
+        selectedPlan = box.getAttribute("data-plan");
+        document.querySelectorAll("#planGrid .plan-box").forEach(b => b.classList.toggle("selected", b === box));
+        updatePlanButtons();
+      });
+    });
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "en" ? "zh" : "en";
+      applyLang();
+    });
+    document.getElementById("btnPayStars").addEventListener("click", () => {
+      const meta = PLAN_META[selectedPlan] || PLAN_META.pro_monthly;
+      requestStarsPlan(selectedPlan, meta.xtr);
+    });
+    document.getElementById("btnPayTon").addEventListener("click", () => requestTonIntent(selectedPlan));
+    document.getElementById("btnPro").addEventListener("click", () => requestStarsPlan("pro_monthly", 250));
+    document.getElementById("btnAudit").addEventListener("click", () => requestStarsPlan("stack_audit_pack", 75));
+    document.getElementById("btnCopySummary").addEventListener("click", async () => {
+      if (navigator.clipboard && latestShareText) {
+        try { await navigator.clipboard.writeText(latestShareText); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = "Savings summary ready to share!";
+    });
+    document.getElementById("btnCopyMemo").addEventListener("click", async () => {
+      if (navigator.clipboard && lastMemoText) {
+        try { await navigator.clipboard.writeText(lastMemoText); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = "Copied signed TON memo!";
+    });
+    document.getElementById("btnVerifyTonAuto").addEventListener("click", verifyTonPaymentAuto);
+    document.getElementById("btnBenchToCheckout").addEventListener("click", () => {
+      document.getElementById("usdtTierSelect").value = "weekly_floor_radar";
+      document.getElementById("usdtTierSlider").value = "3";
+      renderUsdtSlip();
+      setTab("checkout");
+    });
+    document.getElementById("usdtTierSlider").addEventListener("input", e => {
+      const idx = Math.max(0, Math.min(USDT_TIER_ORDER.length - 1, parseInt(e.target.value, 10) || 0));
+      document.getElementById("usdtTierSelect").value = USDT_TIER_ORDER[idx];
+      renderUsdtSlip();
+    });
+    document.getElementById("usdtTierSelect").addEventListener("change", e => {
+      const idx = USDT_TIER_ORDER.indexOf(e.target.value);
+      if (idx >= 0) document.getElementById("usdtTierSlider").value = String(idx);
+      renderUsdtSlip();
+    });
+    document.getElementById("usdtNetworkSelect").addEventListener("change", renderUsdtSlip);
+    document.getElementById("btnRefreshOrderId").addEventListener("click", () => {
+      currentOrderId = generateOrderId();
+      renderUsdtSlip();
+      document.getElementById("toastMsg").textContent = `Generated new order ID: ${currentOrderId}`;
+    });
+    document.getElementById("btnCalcToCheckout").addEventListener("click", () => {
+      renderUsdtSlip();
+      setTab("checkout");
+    });
+    document.getElementById("btnCopyGistComment").addEventListener("click", async () => {
+      const tierEl = document.getElementById("usdtTierSelect");
+      const tierCode = (tierEl && tierEl.value) ? tierEl.value : "weekly_floor_radar";
+      const line = `ORDER: ${currentOrderId || generateOrderId()} | TX: 0x<PASTE_64_HEX_BSC_TXHASH> | TIER: ${tierCode}`;
+      if (navigator.clipboard) {
+        try { await navigator.clipboard.writeText(line); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = `Copied Gist verify template (${currentOrderId})!`;
+    });
+    document.getElementById("btnCopyUsdtSlip").addEventListener("click", async () => {
+      if (navigator.clipboard && lastUsdtSlipText) {
+        try { await navigator.clipboard.writeText(lastUsdtSlipText); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = `Copied 0-SIM order slip (${currentOrderId})!`;
+    });
+
+    function extractMerchantBep20FromHtml(htmlText) {
+      const matches = String(htmlText || "").match(/\b0x[0-9a-fA-F]{40}\b/g) || [];
+      for (const addr of matches) {
+        const lower = addr.toLowerCase();
+        if (!BSC_STABLECOIN_CONTRACTS[lower]) {
+          return lower;
+        }
+      }
+      return "";
+    }
+
+    async function resolveMerchantBep20Address() {
+      if (cachedMerchantBep20) return cachedMerchantBep20;
+      const sources = [
+        "/tip.html",
+        "https://xgbtxy.github.io/tip.html",
+        "https://raw.githubusercontent.com/xgbtxy/xgbtxy.github.io/main/tip.html"
+      ];
+      for (const url of sources) {
+        try {
+          const resp = await fetch(url, { cache: "no-store" });
+          if (!resp.ok) continue;
+          const text = await resp.text();
+          const extracted = extractMerchantBep20FromHtml(text);
+          if (extracted) {
+            cachedMerchantBep20 = extracted;
+            return cachedMerchantBep20;
+          }
+        } catch (_err) {
+          // Try next fallback source
+        }
+      }
+      return "";
+    }
+
+    async function fetchBscTxReceipt(txHash) {
+      const payload = JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "eth_getTransactionReceipt",
+        params: [txHash]
+      });
+      let lastErr = null;
+      for (const rpcUrl of BSC_RPC_URLS) {
+        try {
+          const resp = await fetch(rpcUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: payload
+          });
+          if (!resp.ok) {
+            lastErr = new Error(`RPC HTTP ${resp.status}`);
+            continue;
+          }
+          const data = await resp.json();
+          if (data && data.result) {
+            return { receipt: data.result, rpcUrl };
+          }
+          if (data && data.result === null) {
+            return { receipt: null, rpcUrl };
+          }
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error("All BSC RPC endpoints failed");
+    }
+
+    function formatWei18Usd(weiBigInt) {
+      const whole = weiBigInt / DECIMALS_18;
+      const frac = (weiBigInt % DECIMALS_18) / 10000000000000000n;
+      return `${whole.toString()}.${frac.toString().padStart(2, "0")}`;
+    }
+
+    function matchTierFromWei(weiBigInt) {
+      if (weiBigInt >= 29n * DECIMALS_18) return "single_category_unlock";
+      if (weiBigInt >= 19n * DECIMALS_18) return "weekly_floor_radar";
+      if (weiBigInt >= 14990000000000000000n) return "team_desk_monthly";
+      if (weiBigInt >= 2990000000000000000n) return "pro_monthly";
+      if (weiBigInt >= MIN_AUDIT_WEI) return "stack_audit_pack";
+      return null;
+    }
+
+    function verifyBscReceiptLogs(receipt, merchantAddr) {
+      if (!receipt || typeof receipt !== "object") {
+        return { ok: false, reason: "tx_not_found" };
+      }
+      if (String(receipt.status || "").toLowerCase() !== "0x1") {
+        return { ok: false, reason: "tx_failed" };
+      }
+      const targetMerchant = String(merchantAddr || "").toLowerCase();
+      if (!/^0x[0-9a-f]{40}$/.test(targetMerchant)) {
+        return { ok: false, reason: "merchant_unresolved" };
+      }
+      const logs = Array.isArray(receipt.logs) ? receipt.logs : [];
+      let bestMatch = null;
+      let sawWrongRecipient = false;
+      let sawUnderpaid = false;
+
+      for (const log of logs) {
+        if (!log || !Array.isArray(log.topics) || log.topics.length < 3) continue;
+        const topic0 = String(log.topics[0] || "").toLowerCase();
+        if (topic0 !== ERC20_TRANSFER_TOPIC) continue;
+        const contractAddr = String(log.address || "").toLowerCase();
+        const asset = BSC_STABLECOIN_CONTRACTS[contractAddr];
+        if (!asset) continue;
+        const toTopic = String(log.topics[2] || "").toLowerCase();
+        if (!/^0x[0-9a-f]{64}$/.test(toTopic)) continue;
+        const recipient = "0x" + toTopic.slice(-40);
+        if (recipient !== targetMerchant) {
+          sawWrongRecipient = true;
+          continue;
+        }
+        let rawWei = 0n;
+        try {
+          rawWei = BigInt(log.data || "0x0");
+        } catch (_e) {
+          continue;
+        }
+        if (rawWei < MIN_AUDIT_WEI) {
+          sawUnderpaid = true;
+          continue;
+        }
+        if (!bestMatch || rawWei > bestMatch.rawWei) {
+          bestMatch = { asset, contractAddr, recipient, rawWei };
+        }
+      }
+
+      if (!bestMatch) {
+        if (sawUnderpaid) return { ok: false, reason: "amount_insufficient" };
+        if (sawWrongRecipient) return { ok: false, reason: "recipient_mismatch" };
+        return { ok: false, reason: "no_valid_transfer" };
+      }
+
+      return {
+        ok: true,
+        asset: bestMatch.asset,
+        amountUsdStr: formatWei18Usd(bestMatch.rawWei),
+        rawWeiStr: bestMatch.rawWei.toString(),
+        matchedTier: matchTierFromWei(bestMatch.rawWei),
+        isB2bPriority: bestMatch.rawWei >= 19n * DECIMALS_18
+      };
+    }
+
+    function getSliderRoutingContext() {
+      const inM = Number(document.getElementById("inSlider").value);
+      const outM = Number(document.getElementById("outSlider").value);
+      const cachePct = Number(document.getElementById("cacheSlider").value);
+      const compPct = Number(document.getElementById("compSlider").value);
+      const useBatch = document.getElementById("batchToggle").checked;
+      const cap = document.getElementById("capFilter").value;
+      const filtered = OFFICIAL_MODELS.filter(m =>
+        (cap === "all" || m.caps.includes(cap)) &&
+        (activeProvider === "all" || m.provider === activeProvider)
+      );
+      const scope = filtered.length ? filtered : OFFICIAL_MODELS;
+      const frontiers = scope.filter(m => m.tier === "frontier");
+      const routines = scope.filter(m => m.tier !== "frontier");
+      const topFrontier = (frontiers.length ? frontiers : scope).slice().sort((a, b) => (b.inP * 0.75 + b.outP * 0.25) - (a.inP * 0.75 + a.outP * 0.25))[0];
+      const topRoutine = (routines.length ? routines : scope).slice().sort((a, b) => (a.inP * 0.75 + a.outP * 0.25) - (b.inP * 0.75 + b.outP * 0.25))[0];
+      const pureF = calcCost(topFrontier, inM, outM, 0, 0, false).opt;
+      const hyb = calcCost(topRoutine, inM * 0.8, outM * 0.8, cachePct, compPct, useBatch).opt
+        + calcCost(topFrontier, inM * 0.2, outM * 0.2, cachePct, compPct, useBatch).opt;
+      const saved = Math.max(0, pureF - hyb);
+      const pct = pureF > 0 ? (saved / pureF * 100) : 0;
+      return { inM, outM, cachePct, compPct, useBatch, topRoutine, topFrontier, pureF, hyb, saved, pct };
+    }
+
+    function buildAuditPackContent(verifiedInfo) {
+      const ctx = getSliderRoutingContext();
+      const routineId = ctx.topRoutine ? ctx.topRoutine.id : "deepseek/deepseek-chat";
+      const frontierId = ctx.topFrontier ? ctx.topFrontier.id : "anthropic/claude-sonnet-4";
+      const pyCode = [
+        "import os",
+        "from openai import OpenAI",
+        "",
+        `ROUTINE_MODEL = ${JSON.stringify(routineId)}`,
+        `FRONTIER_MODEL = ${JSON.stringify(frontierId)}`,
+        "",
+        "client = OpenAI(api_key=os.environ['LLM_API_KEY'], base_url=os.environ.get('LLM_BASE_URL', 'https://api.openai.com/v1'))",
+        "",
+        "def route_80_20(prompt: str, complexity_score: float = 0.2):",
+        "    # Route 80% routine/extraction/classification to economy model; 20% hard reasoning to frontier",
+        "    model = FRONTIER_MODEL if complexity_score >= 0.8 else ROUTINE_MODEL",
+        "    return client.chat.completions.create(",
+        "        model=model,",
+        "        messages=[{'role': 'user', 'content': prompt}],",
+        `        extra_headers={'X-TokenRadar-Cache-Target': '${ctx.cachePct}%', 'X-TokenRadar-Comp': '${ctx.compPct}%'}`,
+        "    )"
+      ].join("\n");
+
+      const nodeCode = [
+        `const ROUTINE_MODEL = ${JSON.stringify(routineId)};`,
+        `const FRONTIER_MODEL = ${JSON.stringify(frontierId)};`,
+        "",
+        "export async function route8020(prompt, complexityScore = 0.2) {",
+        "  const model = complexityScore >= 0.8 ? FRONTIER_MODEL : ROUTINE_MODEL;",
+        "  const res = await fetch((process.env.LLM_BASE_URL || 'https://api.openai.com/v1') + '/chat/completions', {",
+        "    method: 'POST',",
+        "    headers: {",
+        "      'Content-Type': 'application/json',",
+        "      'Authorization': `Bearer ${process.env.LLM_API_KEY}`",
+        "    },",
+        "    body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] })",
+        "  });",
+        "  return res.json();",
+        "}"
+      ].join("\n");
+
+      const configJson = {
+        schema: "tokenradar.routing_audit.v2.1",
+        verified_payment: {
+          order_id: verifiedInfo.orderId,
+          tx_hash: verifiedInfo.txHash,
+          asset: verifiedInfo.asset,
+          amount_usd: verifiedInfo.amountUsdStr,
+          tier: verifiedInfo.matchedTier
+        },
+        workload: {
+          monthly_input_m: ctx.inM,
+          monthly_output_m: ctx.outM,
+          prompt_cache_hit_pct: ctx.cachePct,
+          context_compression_pct: ctx.compPct,
+          batch_api_enabled: ctx.useBatch
+        },
+        routing_80_20: {
+          routine_share_pct: 80,
+          routine_model: routineId,
+          frontier_share_pct: 20,
+          frontier_model: frontierId,
+          pure_frontier_monthly_usd: Number(ctx.pureF.toFixed(2)),
+          hybrid_monthly_usd: Number(ctx.hyb.toFixed(2)),
+          monthly_savings_usd: Number(ctx.saved.toFixed(2)),
+          annual_savings_usd: Number((ctx.saved * 12).toFixed(2)),
+          savings_pct: Number(ctx.pct.toFixed(1))
+        },
+        free_credits_checklist: FREE_CREDITS.map(p => ({
+          id: p.id,
+          provider: p.provider,
+          program_name: p.program_name,
+          requirements: p.requirements,
+          official_docs_url: p.official_docs_url
+        }))
+      };
+
+      const mdLines = [
+        `# TokenRadar v2.1 — 80/20 Hybrid Routing Audit Report (${verifiedInfo.orderId})`,
+        `- **Verified On-Chain**: $${verifiedInfo.amountUsdStr} ${verifiedInfo.asset} (BEP20) · Tier \`${verifiedInfo.matchedTier}\``,
+        `- **TxHash**: \`${verifiedInfo.txHash}\``,
+        `- **Workload**: ${ctx.inM}M input / ${ctx.outM}M output per month · ${ctx.cachePct}% cache · ${ctx.compPct}% compression · Batch=${ctx.useBatch}`,
+        "",
+        "## 1. Monthly & Annual Savings Breakdown",
+        `- **Pure Frontier (${frontierId})**: $${ctx.pureF.toFixed(2)}/mo ($${(ctx.pureF * 12).toFixed(2)}/yr)`,
+        `- **80/20 Hybrid (80% ${routineId} + 20% ${frontierId})**: $${ctx.hyb.toFixed(2)}/mo ($${(ctx.hyb * 12).toFixed(2)}/yr)`,
+        `- **Net Savings**: **-$${ctx.saved.toFixed(2)}/mo (-$${(ctx.saved * 12).toFixed(2)}/yr, -${ctx.pct.toFixed(1)}%)**`,
+        "",
+        "## 2. Python OpenAI-Compatible 80/20 Router",
+        "```python",
+        pyCode,
+        "```",
+        "",
+        "## 3. Node.js OpenAI-Compatible 80/20 Router",
+        "```javascript",
+        nodeCode,
+        "```",
+        "",
+        "## 4. 5 Official White-Hat Free Credits & Off-Peak Checklist",
+        ...FREE_CREDITS.map((p, idx) => `${idx + 1}. **${p.program_name}** (${p.provider}): ${p.requirements} ([Docs](${p.official_docs_url}))`)
+      ];
+
+      return { ctx, pyCode, nodeCode, configJson, mdReport: mdLines.join("\n") };
+    }
+
+    function renderUnlockedAuditPack(verifiedInfo) {
+      const panel = document.getElementById("unlockedAuditPack");
+      if (!panel) return;
+      const pack = buildAuditPackContent(verifiedInfo);
+      const { ctx } = pack;
+      const tierInfo = USDT_PLANS[verifiedInfo.matchedTier] || { title: verifiedInfo.matchedTier };
+
+      document.getElementById("unlockTierBadge").textContent = `${verifiedInfo.matchedTier} · $${verifiedInfo.amountUsdStr} ${verifiedInfo.asset}`;
+      document.getElementById("unlockMetaLine").textContent = lang === "zh"
+        ? `链上核验通过！订单 ${verifiedInfo.orderId} · Tx ${verifiedInfo.txHash.slice(0, 12)}...${verifiedInfo.txHash.slice(-6)} · 匹配档位：${tierInfo.title}`
+        : `On-chain verified! Order ${verifiedInfo.orderId} · Tx ${verifiedInfo.txHash.slice(0, 12)}...${verifiedInfo.txHash.slice(-6)} · Tier: ${tierInfo.title}`;
+
+      const b2bBox = document.getElementById("b2bDeliveryCredentialBox");
+      if (verifiedInfo.isB2bPriority) {
+        b2bBox.classList.add("visible");
+        const credText = [
+          `TOKENRADAR_PRIORITY_CREDENTIAL`,
+          `ORDER_ID: ${verifiedInfo.orderId}`,
+          `TIER: ${verifiedInfo.matchedTier}`,
+          `VERIFIED_AMOUNT: $${verifiedInfo.amountUsdStr} ${verifiedInfo.asset} (BEP20)`,
+          `TX_HASH: ${verifiedInfo.txHash}`
+        ].join("\n");
+        document.getElementById("b2bCredBody").textContent = credText;
+      } else {
+        b2bBox.classList.remove("visible");
+      }
+
+      document.getElementById("unlockBreakdownBody").innerHTML = [
+        `<tr><td>100% Frontier (${escHtml(ctx.topFrontier ? ctx.topFrontier.name : "Frontier")})</td><td class="num">$${ctx.pureF.toFixed(2)}</td><td class="num">$${(ctx.pureF * 12).toFixed(2)}</td><td class="num">—</td></tr>`,
+        `<tr><td><strong>80/20 Hybrid</strong> (80% ${escHtml(ctx.topRoutine ? ctx.topRoutine.name : "Routine")})</td><td class="num"><strong>$${ctx.hyb.toFixed(2)}</strong></td><td class="num"><strong>$${(ctx.hyb * 12).toFixed(2)}</strong></td><td class="num">-${ctx.pct.toFixed(1)}%</td></tr>`,
+        `<tr><td><strong>Net Savings</strong></td><td class="num" style="color:var(--accent);"><strong>-$${ctx.saved.toFixed(2)}</strong></td><td class="num" style="color:var(--accent);"><strong>-$${(ctx.saved * 12).toFixed(2)}</strong></td><td class="num"><strong>-${ctx.pct.toFixed(1)}%</strong></td></tr>`
+      ].join("");
+
+      document.getElementById("unlockPythonCode").textContent = pack.pyCode;
+      document.getElementById("unlockNodeCode").textContent = pack.nodeCode;
+      document.getElementById("unlockChecklist").innerHTML = FREE_CREDITS.map(p =>
+        `<li><strong>${escHtml(p.program_name)}</strong> (${escHtml(p.provider)}): ${escHtml(p.requirements || "")} <a class="credit-link" href="${escHtml(p.official_docs_url || "#")}" target="_blank" rel="noopener">Docs →</a></li>`
+      ).join("");
+
+      panel.classList.add("visible");
+    }
+
+    function triggerBlobDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function handleBscSelfVerify() {
+      const inputEl = document.getElementById("bscTxHashInput");
+      const statusEl = document.getElementById("bscVerifyStatus");
+      const txHash = (inputEl ? inputEl.value : "").trim();
+      if (!/^0x[0-9a-fA-F]{64}$/.test(txHash)) {
+        statusEl.style.color = "#f59e0b";
+        statusEl.textContent = lang === "zh"
+          ? "请输入有效的 66 位 BSC TxHash（0x 开头 + 64 位十六进制字符）。"
+          : "Please enter a valid 66-char BSC TxHash (0x followed by 64 hex chars).";
+        return;
+      }
+
+      statusEl.style.color = "var(--btn)";
+      statusEl.textContent = lang === "zh"
+        ? "正在动态解析收款地址并直连 BSC RPC 核验交易回执..."
+        : "Resolving merchant address & querying BSC RPC receipt...";
+
+      const merchantAddr = await resolveMerchantBep20Address();
+      if (!merchantAddr) {
+        statusEl.style.color = "#f59e0b";
+        statusEl.textContent = lang === "zh"
+          ? "无法在线解析 tip.html 收款地址（可能处于离线环境）；请打开官方 tip.html 并前往上方 Gist 留言完成人工核验。"
+          : "Unable to resolve tip.html address (offline/network blocked). Please open tip.html and post in the Gist comments above for manual verification.";
+        return;
+      }
+
+      let rpcRes;
+      try {
+        rpcRes = await fetchBscTxReceipt(txHash);
+      } catch (_err) {
+        statusEl.style.color = "#f59e0b";
+        statusEl.textContent = lang === "zh"
+          ? "BSC 公共 RPC 节点暂不可达，请稍后重试或将订单号 + TxHash 留言至上方 Gist 人工核验。"
+          : "Public BSC RPC endpoints unreachable; retry shortly or post Order ID + TxHash to Gist above.";
+        return;
+      }
+
+      const check = verifyBscReceiptLogs(rpcRes.receipt, merchantAddr);
+      if (!check.ok) {
+        statusEl.style.color = "#ef4444";
+        const errMap = {
+          tx_not_found: lang === "zh" ? "链上暂未查到该交易回执（可能仍在打包确认中，请等待 3-6 秒后重试）。" : "Transaction receipt not found yet (may still be confirming; retry in 3-6s).",
+          tx_failed: lang === "zh" ? "该 BSC 交易执行失败（status != 0x1），未发生有效扣款。" : "BSC transaction failed on-chain (status != 0x1).",
+          amount_insufficient: lang === "zh" ? "检测到向收款地址转账，但金额低于最低解锁门槛 $0.99 USDT/USDC。" : "Transfer detected, but amount is below the $0.99 USDT/USDC minimum.",
+          recipient_mismatch: lang === "zh" ? "检测到 USDT/USDC 转账，但收款地址与官方 tip.html 收款地址不一致。" : "Stablecoin transfer found, but recipient does not match official tip.html address.",
+          no_valid_transfer: lang === "zh" ? "未在该交易中检测到向官方收款地址转入 BSC USDT/USDC 的记录。" : "No valid BSC USDT/USDC Transfer event to merchant address found in receipt."
+        };
+        statusEl.textContent = errMap[check.reason] || "Verification failed.";
+        return;
+      }
+
+      const orderId = currentOrderId || generateOrderId();
+      unlockedAuditState = {
+        orderId,
+        txHash,
+        asset: check.asset,
+        amountUsdStr: check.amountUsdStr,
+        rawWeiStr: check.rawWeiStr,
+        matchedTier: check.matchedTier,
+        isB2bPriority: check.isB2bPriority
+      };
+      statusEl.style.color = "var(--accent)";
+      statusEl.textContent = lang === "zh"
+        ? `✅ 核验成功！已确认 $${check.amountUsdStr} ${check.asset} 到账，3 秒审计包已原地解锁。`
+        : `✅ Verified! $${check.amountUsdStr} ${check.asset} confirmed on BSC. Audit pack unlocked below.`;
+      renderUnlockedAuditPack(unlockedAuditState);
+    }
+
+    document.getElementById("btnVerifyBscSelfServe").addEventListener("click", handleBscSelfVerify);
+    document.getElementById("btnCopyB2bCred").addEventListener("click", async () => {
+      const credEl = document.getElementById("b2bCredBody");
+      if (navigator.clipboard && credEl && credEl.textContent) {
+        try { await navigator.clipboard.writeText(credEl.textContent); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = lang === "zh" ? "已复制 $19/$29+ 优先交付凭据！" : "Copied priority B2B delivery credential!";
+    });
+    document.getElementById("btnCopyPythonTpl").addEventListener("click", async () => {
+      const el = document.getElementById("unlockPythonCode");
+      if (navigator.clipboard && el && el.textContent) {
+        try { await navigator.clipboard.writeText(el.textContent); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = "Copied Python 80/20 router template!";
+    });
+    document.getElementById("btnCopyNodeTpl").addEventListener("click", async () => {
+      const el = document.getElementById("unlockNodeCode");
+      if (navigator.clipboard && el && el.textContent) {
+        try { await navigator.clipboard.writeText(el.textContent); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = "Copied Node.js 80/20 router template!";
+    });
+    document.getElementById("btnDownloadAuditMd").addEventListener("click", () => {
+      if (!unlockedAuditState) return;
+      const pack = buildAuditPackContent(unlockedAuditState);
+      triggerBlobDownload(`tokenradar-audit-${unlockedAuditState.orderId}.md`, pack.mdReport, "text/markdown;charset=utf-8");
+    });
+    document.getElementById("btnDownloadAuditJson").addEventListener("click", () => {
+      if (!unlockedAuditState) return;
+      const pack = buildAuditPackContent(unlockedAuditState);
+      triggerBlobDownload(`tokenradar-router-${unlockedAuditState.orderId}.json`, JSON.stringify(pack.configJson, null, 2), "application/json;charset=utf-8");
+    });
+
+    applyLang();
+    hydrateFromServer();
+  </script>
+</body>
+</html>

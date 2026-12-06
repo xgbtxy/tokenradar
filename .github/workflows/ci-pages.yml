@@ -1,0 +1,107 @@
+name: CI & Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify JS Syntax, JSON Schema & Zero-Leak Guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate every <script> block via node --check & audit JSON index
+        run: |
+          node << 'EOF'
+          const fs = require("fs");
+          const os = require("os");
+          const path = require("path");
+          const cp = require("child_process");
+
+          const html = fs.readFileSync("index.html", "utf8");
+          const blocks = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+          if (blocks.length < 3) {
+            throw new Error(`Expected >= 3 <script> blocks in index.html, found ${blocks.length}`);
+          }
+          blocks.forEach((code, idx) => {
+            if (/(?<![A-Za-z0-9_$])f(?:"|')/.test(code)) {
+              throw new Error(`Leaked Python f-string literal detected in <script> block #${idx}`);
+            }
+            const tmpJs = path.join(os.tmpdir(), `tokenradar_script_${idx}.js`);
+            fs.writeFileSync(tmpJs, code, "utf8");
+            cp.execFileSync(process.execPath, ["--check", tmpJs], { stdio: "inherit" });
+            console.log(`script block #${idx} (${code.length} chars): node --check PASS`);
+          });
+
+          const rawJson = fs.readFileSync("tokenradar_public_index.json", "utf8");
+          const idxData = JSON.parse(rawJson);
+          if (idxData.schema_version !== "2.1" || !Array.isArray(idxData.models) || idxData.models.length < 10) {
+            throw new Error("Invalid tokenradar_public_index.json schema");
+          }
+
+          const allowedContracts = new Set([
+            "0x55d398326f99059ff775485246999027b3197955",
+            "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+          ]);
+          for (const file of ["index.html", "tokenradar_public_index.json", "README.md"]) {
+            const text = fs.readFileSync(file, "utf8");
+            if (/t\.me\//i.test(text)) {
+              throw new Error(`Forbidden t.me/ link in ${file}`);
+            }
+            const addrs = text.match(/\b0x[0-9a-fA-F]{40}\b/g) || [];
+            for (const addr of addrs) {
+              if (!allowedContracts.has(addr.toLowerCase())) {
+                throw new Error(`Forbidden wallet address in ${file}: ${addr}`);
+              }
+            }
+          }
+          console.log("All JS syntax, JSON schema, and zero-leak checks PASSED.");
+          EOF
+
+      - name: Stage static site artifact
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p _site
+          cp index.html tokenradar_public_index.json LICENSE README.md .nojekyll _site/
+
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
