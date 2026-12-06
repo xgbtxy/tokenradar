@@ -38,11 +38,32 @@ jobs:
           const cp = require("child_process");
 
           const html = fs.readFileSync("index.html", "utf8");
-          const blocks = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
-          if (blocks.length < 3) {
-            throw new Error(`Expected >= 3 <script> blocks in index.html, found ${blocks.length}`);
+          const scriptMatches = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+          const jsBlocks = [];
+          const jsonLdBlocks = [];
+          for (const m of scriptMatches) {
+            const attrs = m[1] || "";
+            const body = m[2] || "";
+            if (/type\s*=\s*["']application\/ld\+json["']/i.test(attrs)) {
+              jsonLdBlocks.push(body);
+            } else {
+              jsBlocks.push(body);
+            }
           }
-          blocks.forEach((code, idx) => {
+          if (jsBlocks.length < 3) {
+            throw new Error(`Expected >= 3 JS <script> blocks in index.html, found ${jsBlocks.length}`);
+          }
+          if (jsonLdBlocks.length < 1) {
+            throw new Error("Expected >= 1 application/ld+json block in index.html");
+          }
+          jsonLdBlocks.forEach((rawLd, idx) => {
+            const parsed = JSON.parse(rawLd);
+            if (parsed["@type"] !== "SoftwareApplication") {
+              throw new Error(`Unexpected JSON-LD @type in block #${idx}: ${parsed["@type"]}`);
+            }
+            console.log(`JSON-LD block #${idx} (${rawLd.length} chars): valid SoftwareApplication`);
+          });
+          jsBlocks.forEach((code, idx) => {
             if (/(?<![A-Za-z0-9_$])f(?:"|')/.test(code)) {
               throw new Error(`Leaked Python f-string literal detected in <script> block #${idx}`);
             }
@@ -58,11 +79,25 @@ jobs:
             throw new Error("Invalid tokenradar_public_index.json schema");
           }
 
+          const ogStat = fs.statSync("og-card.png");
+          if (ogStat.size <= 0 || ogStat.size >= 150 * 1024) {
+            throw new Error(`Invalid og-card.png size: ${ogStat.size} bytes`);
+          }
+          console.log(`og-card.png size OK: ${ogStat.size} bytes`);
+
           const allowedContracts = new Set([
             "0x55d398326f99059ff775485246999027b3197955",
             "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
           ]);
-          for (const file of ["index.html", "tokenradar_public_index.json", "README.md"]) {
+          for (const file of [
+            "index.html",
+            "tokenradar_public_index.json",
+            "README.md",
+            "llms.txt",
+            "robots.txt",
+            "sitemap.xml",
+            ".github/ISSUE_TEMPLATE/custom-audit-request.md",
+          ]) {
             const text = fs.readFileSync(file, "utf8");
             if (/t\.me\//i.test(text)) {
               throw new Error(`Forbidden t.me/ link in ${file}`);
@@ -74,14 +109,14 @@ jobs:
               }
             }
           }
-          console.log("All JS syntax, JSON schema, and zero-leak checks PASSED.");
+          console.log("All JS syntax, JSON-LD, JSON schema, OG asset, and zero-leak checks PASSED.");
           EOF
 
       - name: Stage static site artifact
         if: github.event_name != 'pull_request'
         run: |
           mkdir -p _site
-          cp index.html tokenradar_public_index.json LICENSE README.md .nojekyll _site/
+          cp index.html tokenradar_public_index.json og-card.png llms.txt robots.txt sitemap.xml LICENSE README.md .nojekyll _site/
 
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'

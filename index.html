@@ -7,9 +7,37 @@
   <meta name="description" content="Zero-login LLM API pricing &amp; official free-credits calculator (OpenAI, Anthropic, Google Gemini, DeepSeek, xAI) + 0-SIM BEP20 USDT/USDC &amp; Direct TON checkout." />
   <link rel="canonical" href="https://xgbtxy.github.io/tokenradar/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="TokenRadar v2.1 — Free LLM API Cost &amp; Free-Credits Calculator" />
-  <meta property="og:description" content="Compare 12 official LLM APIs, compute 80/20 hybrid routing savings, and claim official white-hat free credits (OpenAI 10M/day, xAI $150/mo, DeepSeek off-peak)." />
+  <meta property="og:title" content="TokenRadar v2.1 — Free LLM API Cost Calculator &amp; 80/20 Hybrid Router" />
+  <meta property="og:description" content="Compare 12 official LLM APIs, save 70–85% with 80/20 hybrid routing, claim official white-hat free credits, connect via live x402 MCP, and check market quotes against anti-scam redlines." />
   <meta property="og:url" content="https://xgbtxy.github.io/tokenradar/" />
+  <meta property="og:image" content="https://xgbtxy.github.io/tokenradar/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="TokenRadar — Free LLM API Cost Calculator &amp; 80/20 Hybrid Router" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TokenRadar v2.1 — Free LLM API Cost Calculator &amp; 80/20 Hybrid Router" />
+  <meta name="twitter:description" content="12 Official APIs · 70–85% Hybrid Routing Savings · Live x402 MCP · Anti-Scam Redline Checker · Zero-Login MIT." />
+  <meta name="twitter:image" content="https://xgbtxy.github.io/tokenradar/og-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TokenRadar",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "url": "https://xgbtxy.github.io/tokenradar/",
+    "image": "https://xgbtxy.github.io/tokenradar/og-card.png",
+    "description": "Free zero-login LLM API cost calculator, 80/20 hybrid model router, official white-hat free-credits index, live x402 MCP endpoint, and anti-scam market redline checker.",
+    "softwareVersion": "2.1",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "codeRepository": "https://github.com/xgbtxy/tokenradar"
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b111b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2322c55e'%3ETR%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -79,7 +107,7 @@
     }
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 6px;
       margin-bottom: 12px;
     }
@@ -326,6 +354,47 @@
       font-size: 0.79rem;
       line-height: 1.5;
     }
+    .redline-result {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.82rem;
+    }
+    .redline-result.reject {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+    }
+    .redline-result.caution {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .redline-result.verified {
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .redline-result.high {
+      border-color: var(--btn);
+      background: rgba(42, 171, 238, 0.1);
+    }
+    .redline-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .price-input {
+      width: 155px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+    }
     footer {
       font-size: 0.74rem;
       color: var(--hint);
@@ -429,10 +498,28 @@
         <div class="subtitle" id="ctaDesc">Tip: deterministic AST/log compression (e.g. open-source xgbtxy/ap) cuts agent input tokens 40-70% before hitting paid APIs.</div>
         <div class="share-row">
           <button class="btn-primary" id="btnCalcToCheckout" type="button">Get $0.99 Stack Audit / $19/wk Radar (0-SIM BEP20 USDT) →</button>
+          <button class="btn-ton" id="btnCopyShareLink" type="button">Copy Share Link</button>
           <button class="btn-secondary" id="btnCopySummary" type="button">Copy Savings Summary</button>
           <a class="btn-secondary" id="btnShareTg" href="#" target="_blank" rel="noopener">Share to Telegram</a>
           <a class="btn-secondary" id="btnShareX" href="#" target="_blank" rel="noopener">Post to X</a>
         </div>
+      </section>
+
+      <section class="card" id="x402McpCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <div style="font-weight:700;" id="mcpCardTitle">Live x402 API &amp; MCP Quick-Connect</div>
+          <span class="badge ton" id="mcpPriceBadge">$0.01 Base USDC / call · Free ?sample=true</span>
+        </div>
+        <div class="subtitle" id="mcpCardSub" style="margin-top:3px;">Connect Claude Desktop, Cursor, or any AI agent to TokenRadar's live Cloudflare Workers MCP server and x402 router endpoint.</div>
+        <div class="cta-row" style="margin-top:8px;">
+          <button class="btn-primary" id="btnCopyMcpConfig" type="button">Copy Claude / Cursor MCP JSON</button>
+          <button class="btn-ton" id="btnCopyX402Curl" type="button">Copy Live x402 curl ($0.01 Base USDC)</button>
+          <button class="btn-secondary" id="btnCopyX402Sample" type="button">Copy Free ?sample=true curl</button>
+        </div>
+        <div class="subtitle" style="margin-top:8px;" id="mcpConfigLabel">claude_desktop_config.json / Cursor MCP config:</div>
+        <pre class="code-block" id="mcpConfigCode"></pre>
+        <div class="subtitle" style="margin-top:8px;" id="x402CurlLabel">Live x402 curl (POST /api/llm-cost-router synced to your sliders):</div>
+        <pre class="code-block" id="x402CurlCode"></pre>
       </section>
     </div>
 
@@ -506,6 +593,31 @@
         </div>
         <div class="cta-row" style="margin-top:12px;">
           <button class="btn-ton" id="btnBenchToCheckout" type="button">Unlock Weekly Floor Radar ($19 USDT/wk) or Category ($29 USDT) -></button>
+        </div>
+      </section>
+
+      <section class="card" id="redlineCheckerCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <div style="font-weight:700;" id="redlineTitle">Interactive Anti-Scam Redline Checker</div>
+          <span class="badge stars" id="redlineBadge">Deterministic · 0-PII</span>
+        </div>
+        <div class="subtitle" id="redlineSub" style="margin-top:3px;">Pick an AI SKU and enter any quoted USD price to check against our verified direct-source floor &amp; anti-black-card redline.</div>
+        <div class="redline-input-row">
+          <select id="redlineSkuSelect" aria-label="Select SKU for redline check">
+            <option value="ultra_20x_admin_6seat" selected>Ultra 20X Admin 25K 6-Seat</option>
+            <option value="ultra_20x_solo_25k">Ultra 20X Solo 25K</option>
+            <option value="gemini_pro_12m">Gemini Pro 12M</option>
+            <option value="claude_100_api">Claude $100 API</option>
+            <option value="chatgpt_plus">ChatGPT Plus</option>
+            <option value="veo_3_1">Veo 3.1</option>
+          </select>
+          <input id="redlinePriceInput" class="price-input" type="number" step="0.01" min="0" value="45" placeholder="Quoted USD" aria-label="Quoted USD price" />
+          <button class="btn-primary" id="btnCheckRedline" type="button" style="flex:0 1 auto;">Check Redline</button>
+        </div>
+        <div class="redline-result reject" id="redlineResultBox" role="status" aria-live="polite"></div>
+        <div class="cta-row" style="margin-top:10px;">
+          <button class="btn-ton" id="btnRedlineToCheckout" type="button">Instant BEP20 Self-Verify ($0.99 / $19wk / $29) →</button>
+          <a class="btn-secondary" id="btnRedlineGithubIssue" href="https://github.com/xgbtxy/tokenradar/issues/new?template=custom-audit-request.md" target="_blank" rel="noopener noreferrer">Open GitHub Issue Order / Custom Audit →</a>
         </div>
       </section>
     </div>
@@ -841,7 +953,20 @@
         unlockCodeTitle: "② Production-Ready 80/20 OpenAI-Compatible Smart Router Templates",
         unlockChecklistTitle: "③ 5 Official Free-Credits & Off-Peak Execution Checklist",
         btnDownloadAuditMd: "⬇ Download Full .md Audit Report",
-        btnDownloadAuditJson: "⬇ Download .json Router Config"
+        btnDownloadAuditJson: "⬇ Download .json Router Config",
+        copyShareLinkBtn: "Copy Share Link",
+        mcpCardTitle: "Live x402 API & MCP Quick-Connect",
+        mcpCardSub: "Connect Claude Desktop, Cursor, or any AI agent to TokenRadar's live Cloudflare Workers MCP server and x402 router endpoint.",
+        btnCopyMcpConfig: "Copy Claude / Cursor MCP JSON",
+        btnCopyX402Curl: "Copy Live x402 curl ($0.01 Base USDC)",
+        btnCopyX402Sample: "Copy Free ?sample=true curl",
+        mcpConfigLabel: "claude_desktop_config.json / Cursor MCP config:",
+        x402CurlLabel: "Live x402 curl (POST /api/llm-cost-router synced to your sliders):",
+        redlineTitle: "Interactive Anti-Scam Redline Checker",
+        redlineSub: "Pick an AI SKU and enter any quoted USD price to check against our verified direct-source floor & anti-black-card redline.",
+        btnCheckRedline: "Check Redline",
+        btnRedlineToCheckout: "Instant BEP20 Self-Verify ($0.99 / $19wk / $29) →",
+        btnRedlineGithubIssue: "Open GitHub Issue Order / Custom Audit →"
       },
       zh: {
         title: "TokenRadar v2.1 — AI 成本守卫",
@@ -888,7 +1013,20 @@
         unlockCodeTitle: "② 生产可用 80/20 OpenAI-Compatible 智能路由代码模板",
         unlockChecklistTitle: "③ 5 大官方免费额度 & 错峰实操落地 Checklist",
         btnDownloadAuditMd: "⬇ 下载完整 .md 审计报告",
-        btnDownloadAuditJson: "⬇ 下载 .json 路由配置"
+        btnDownloadAuditJson: "⬇ 下载 .json 路由配置",
+        copyShareLinkBtn: "一键复制分享链接",
+        mcpCardTitle: "实时 x402 API 与 MCP 极速接入卡片",
+        mcpCardSub: "一键复制 Claude Desktop / Cursor MCP 配置，或直接用 curl 调用 Cloudflare Workers 实盘 x402 路由接口。",
+        btnCopyMcpConfig: "复制 Claude / Cursor MCP 配置",
+        btnCopyX402Curl: "复制实盘 x402 curl ($0.01 Base USDC)",
+        btnCopyX402Sample: "复制免费 ?sample=true 预览 curl",
+        mcpConfigLabel: "claude_desktop_config.json / Cursor MCP 配置：",
+        x402CurlLabel: "实时 x402 curl（POST /api/llm-cost-router 自动同步滑块参数）：",
+        redlineTitle: "交互式防黑卡 / 防骗红线核验器",
+        redlineSub: "选择 AI 品类并输入外部美元报价，立即按直供实盘底价与 50% 合法促销红线输出确定性风控结论。",
+        btnCheckRedline: "立即红线核验",
+        btnRedlineToCheckout: "前往 $0.99 / $19周 / $29 BEP20 3秒自助核验 →",
+        btnRedlineGithubIssue: "提交 GitHub Issue 定制验真订单 →"
       }
     };
 
@@ -939,6 +1077,277 @@
     };
     const DECIMALS_18 = 1000000000000000000n;
     const MIN_AUDIT_WEI = 990000000000000000n;
+
+    const X402_MCP_SERVER_URL = "https://cf-x402-mcp.yan8925298.workers.dev/mcp";
+    const X402_ROUTER_API_URL = "https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router";
+    const X402_SAMPLE_API_URL = "https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router?sample=true";
+    const CANONICAL_PUBLIC_URL = "https://xgbtxy.github.io/tokenradar/";
+    const VALID_CAPS = ["all", "coding", "reasoning", "long_context"];
+    const VALID_PROVIDERS = ["all", "OpenAI", "Anthropic", "Google", "xAI", "DeepSeek"];
+    const VALID_TABS = ["calc", "credits", "benchmark", "checkout"];
+
+    const REDLINE_SKU_CATALOG = {
+      ultra_20x_admin_6seat: {
+        label: "Ultra 20X Admin 25K 6-Seat",
+        redlineUsd: 55.0,
+        verifiedLow: 66.65,
+        verifiedHigh: 67.96,
+        unit: "/30d (6-seat admin)",
+        rejectEn: "🚨 REDLINE REJECT: Below global legal 50% promo floor — high stolen-card/chargeback risk",
+        rejectZh: "🚨 REDLINE REJECT（红线拒单）：低于全球合法 50% 促销成本底线（<$55）— 极高黑卡/盗刷/拒付翻车风险"
+      },
+      ultra_20x_solo_25k: {
+        label: "Ultra 20X Solo 25K",
+        redlineUsd: 22.0,
+        verifiedLow: 30.0,
+        verifiedHigh: 45.0,
+        unit: "/30d solo",
+        rejectEn: "🚨 REDLINE REJECT: Below sustainable Ultra 20X Solo floor ($30.00 verified) — high shared/revoked or black-card risk",
+        rejectZh: "🚨 REDLINE REJECT（红线拒单）：远低于核验直供底价（$30.00）— 极高多人拼车/黑卡秒封风险"
+      },
+      gemini_pro_12m: {
+        label: "Gemini Pro 12M",
+        redlineUsd: 0.50,
+        verifiedLow: 0.80,
+        verifiedHigh: 2.50,
+        unit: "/12m student",
+        rejectEn: "🚨 REDLINE REJECT: Below verified 12M student floor ($0.80) — likely expired/unverified or phishing bait",
+        rejectZh: "🚨 REDLINE REJECT（红线拒单）：低于核验 12 个月学生版底价（$0.80）— 疑似失效号/引流钓鱼"
+      },
+      claude_100_api: {
+        label: "Claude $100 API",
+        redlineUsd: 0.90,
+        verifiedLow: 1.40,
+        verifiedHigh: 4.50,
+        unit: "/ $100 credit",
+        rejectEn: "🚨 REDLINE REJECT: Below verified $100 API credit floor ($1.40) — high stolen-billing or instant-revoke risk",
+        rejectZh: "🚨 REDLINE REJECT（红线拒单）：低于核验 $100 API 额度底价（$1.40）— 极高盗刷账单/秒吊销 Key 风险"
+      },
+      chatgpt_plus: {
+        label: "ChatGPT Plus",
+        redlineUsd: 3.50,
+        verifiedLow: 5.50,
+        verifiedHigh: 14.0,
+        unit: "/mo",
+        rejectEn: "🚨 REDLINE REJECT: Below sustainable promo floor — high stolen-card or iOS-refund ban risk",
+        rejectZh: "🚨 REDLINE REJECT（红线拒单）：低于可持续促销底价 — 极高黑卡或苹果退款封号风险"
+      },
+      veo_3_1: {
+        label: "Veo 3.1",
+        redlineUsd: 0.015,
+        verifiedLow: 0.025,
+        verifiedHigh: 0.06,
+        unit: "/video",
+        rejectEn: "🚨 REDLINE REJECT: Below direct-origin Veo 3.1 floor ($0.025/video) — likely throttled proxy or fake bait",
+        rejectZh: "🚨 REDLINE REJECT（红线拒单）：低于源头 Veo 3.1 底价（$0.025/条）— 疑似限速套壳或虚假引流"
+      }
+    };
+
+    function clampNum(raw, minVal, maxVal, fallback) {
+      const parsed = Number(raw);
+      if (!Number.isFinite(parsed)) return fallback;
+      return Math.min(maxVal, Math.max(minVal, Math.round(parsed)));
+    }
+
+    function parseStateFromSearch(searchStr) {
+      const params = new URLSearchParams(String(searchStr || ""));
+      const parsed = {};
+      if (params.has("in")) parsed.inM = clampNum(params.get("in"), 1, 500, 50);
+      if (params.has("out")) parsed.outM = clampNum(params.get("out"), 1, 100, 10);
+      if (params.has("cache")) parsed.cachePct = clampNum(params.get("cache"), 0, 90, 40);
+      if (params.has("comp")) parsed.compPct = clampNum(params.get("comp"), 0, 80, 50);
+      const capRaw = (params.get("cap") || "").trim();
+      if (VALID_CAPS.includes(capRaw)) parsed.cap = capRaw;
+      if (params.has("batch")) {
+        const bRaw = String(params.get("batch") || "").trim().toLowerCase();
+        parsed.batch = bRaw === "1" || bRaw === "true" || bRaw === "yes";
+      }
+      const langRaw = (params.get("lang") || "").trim().toLowerCase();
+      if (langRaw === "en" || langRaw === "zh") parsed.lang = langRaw;
+      const provRaw = (params.get("provider") || "").trim();
+      if (VALID_PROVIDERS.includes(provRaw)) parsed.provider = provRaw;
+      const tabRaw = (params.get("tab") || "").trim().toLowerCase();
+      if (VALID_TABS.includes(tabRaw)) parsed.tab = tabRaw;
+      return parsed;
+    }
+
+    function buildShareQueryString(state) {
+      const params = new URLSearchParams();
+      params.set("in", String(clampNum(state.inM, 1, 500, 50)));
+      params.set("out", String(clampNum(state.outM, 1, 100, 10)));
+      params.set("cache", String(clampNum(state.cachePct, 0, 90, 40)));
+      params.set("comp", String(clampNum(state.compPct, 0, 80, 50)));
+      params.set("cap", VALID_CAPS.includes(state.cap) ? state.cap : "all");
+      params.set("batch", state.batch ? "1" : "0");
+      params.set("lang", state.lang === "zh" ? "zh" : "en");
+      if (state.provider && state.provider !== "all" && VALID_PROVIDERS.includes(state.provider)) {
+        params.set("provider", state.provider);
+      }
+      return params.toString();
+    }
+
+    function buildShareUrl(baseHref, state) {
+      const qs = buildShareQueryString(state);
+      let base = CANONICAL_PUBLIC_URL;
+      if (typeof baseHref === "string" && /^https?:\/\//i.test(baseHref)) {
+        base = baseHref.split("#")[0].split("?")[0];
+      }
+      return `${base}?${qs}`;
+    }
+
+    function getCurrentCalculatorState() {
+      return {
+        inM: Number(document.getElementById("inSlider").value),
+        outM: Number(document.getElementById("outSlider").value),
+        cachePct: Number(document.getElementById("cacheSlider").value),
+        compPct: Number(document.getElementById("compSlider").value),
+        cap: document.getElementById("capFilter").value || "all",
+        batch: Boolean(document.getElementById("batchToggle").checked),
+        lang,
+        provider: activeProvider
+      };
+    }
+
+    function getCurrentShareUrl() {
+      const href = (typeof window !== "undefined" && window.location && window.location.href) ? window.location.href : CANONICAL_PUBLIC_URL;
+      return buildShareUrl(href, getCurrentCalculatorState());
+    }
+
+    function syncUrlState() {
+      if (typeof window === "undefined" || !window.location || !window.history || typeof window.history.replaceState !== "function") return;
+      if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+      try {
+        const qs = buildShareQueryString(getCurrentCalculatorState());
+        const nextPath = `${window.location.pathname}?${qs}${window.location.hash || ""}`;
+        window.history.replaceState(null, "", nextPath);
+      } catch (_e) {}
+    }
+
+    function applyInitialUrlState() {
+      if (typeof window === "undefined" || !window.location) return;
+      const st = parseStateFromSearch(window.location.search || "");
+      if (st.lang) lang = st.lang;
+      if (typeof st.inM === "number") document.getElementById("inSlider").value = String(st.inM);
+      if (typeof st.outM === "number") document.getElementById("outSlider").value = String(st.outM);
+      if (typeof st.cachePct === "number") document.getElementById("cacheSlider").value = String(st.cachePct);
+      if (typeof st.compPct === "number") document.getElementById("compSlider").value = String(st.compPct);
+      if (st.cap) document.getElementById("capFilter").value = st.cap;
+      if (typeof st.batch === "boolean") document.getElementById("batchToggle").checked = st.batch;
+      if (st.provider) {
+        activeProvider = st.provider;
+        document.querySelectorAll("#providerChips .chip").forEach(c => {
+          c.classList.toggle("active", c.getAttribute("data-provider") === activeProvider);
+        });
+      }
+      if (st.tab) setTab(st.tab);
+    }
+
+    function buildMcpConfigSnippet() {
+      return JSON.stringify(
+        {
+          mcpServers: {
+            "tokenradar-x402": {
+              url: X402_MCP_SERVER_URL
+            }
+          }
+        },
+        null,
+        2
+      );
+    }
+
+    function buildX402CurlSnippet(inM, outM, cachePct, cap) {
+      const payload = JSON.stringify({
+        monthly_input_m: inM,
+        monthly_output_m: outM,
+        cache_hit_pct: cachePct,
+        capability: cap || "all"
+      });
+      return [
+        `# Paid x402 call ($0.01 Base USDC/call via HTTP 402 handshake)`,
+        `curl -i -X POST "${X402_ROUTER_API_URL}" \\`,
+        `  -H "Content-Type: application/json" \\`,
+        `  -d '${payload}'`,
+        "",
+        `# Free sample preview (HTTP 200 JSON)`,
+        `curl -sS "${X402_SAMPLE_API_URL}"`
+      ].join("\n");
+    }
+
+    function buildX402SampleCurlSnippet() {
+      return `curl -sS "${X402_SAMPLE_API_URL}"`;
+    }
+
+    function evaluateRedlineQuote(skuKey, quotedUsd, currentLang) {
+      const sku = REDLINE_SKU_CATALOG[skuKey] || REDLINE_SKU_CATALOG.ultra_20x_admin_6seat;
+      const val = Number(quotedUsd);
+      const isZh = currentLang === "zh";
+      if (!Number.isFinite(val) || val <= 0) {
+        return {
+          level: "caution",
+          badge: isZh ? "请输入有效报价" : "ENTER PRICE",
+          headline: isZh ? "请输入大于 0 的美元报价进行确定性红线核验。" : "Enter a positive USD quote above to run a deterministic redline check.",
+          detail: `${sku.label} · ${isZh ? "安全红线" : "Redline"}: <$${sku.redlineUsd} · ${isZh ? "核验区间" : "Verified Band"}: $${sku.verifiedLow}–$${sku.verifiedHigh} ${sku.unit}`
+        };
+      }
+      if (val < sku.redlineUsd) {
+        return {
+          level: "reject",
+          badge: "REDLINE REJECT",
+          headline: isZh ? sku.rejectZh : sku.rejectEn,
+          detail: isZh
+            ? `${sku.label} 报价 $${val} < 红线 $${sku.redlineUsd}（实盘核验区间 $${sku.verifiedLow}–$${sku.verifiedHigh} ${sku.unit}）。强烈建议直接拒单，或通过下方自助核验获取安全基线。`
+            : `${sku.label} quote $${val} < redline $${sku.redlineUsd} (verified direct-source band: $${sku.verifiedLow}–$${sku.verifiedHigh} ${sku.unit}). Reject immediately or verify via our audit pack below.`
+        };
+      }
+      if (val < sku.verifiedLow) {
+        return {
+          level: "caution",
+          badge: isZh ? "⚠️ 审慎核验" : "⚠️ CAUTION",
+          headline: isZh
+            ? `⚠️ 高风险预警：高于红线 ($${sku.redlineUsd}) 但低于直供核验底价 ($${sku.verifiedLow})`
+            : `⚠️ CAUTION: Above redline ($${sku.redlineUsd}) but below verified direct-source floor ($${sku.verifiedLow})`,
+          detail: isZh
+            ? `${sku.label} 报价 $${val} 偏低（核验区间 $${sku.verifiedLow}–$${sku.verifiedHigh} ${sku.unit}）。付款前务必索要当月官方账单/质保凭证，禁止预付大额。`
+            : `${sku.label} quote $${val} undercuts verified direct-source floor ($${sku.verifiedLow}–$${sku.verifiedHigh} ${sku.unit}). Require live billing proof & warranty terms before paying.`
+        };
+      }
+      if (val <= sku.verifiedHigh) {
+        return {
+          level: "verified",
+          badge: isZh ? "✅ 符合核验区间" : "✅ VERIFIED BAND",
+          headline: isZh
+            ? `✅ 价格合理：命中实盘直供核验区间 ($${sku.verifiedLow}–$${sku.verifiedHigh} ${sku.unit})`
+            : `✅ WITHIN VERIFIED BAND: Matches anonymized direct-source benchmark ($${sku.verifiedLow}–$${sku.verifiedHigh} ${sku.unit})`,
+          detail: isZh
+            ? `${sku.label} 报价 $${val} 处于 956 店 / 133 直供源聚合合理区间内。仍请确认非拼车/非黑卡售后条款，或解锁完整周报核验清单。`
+            : `${sku.label} quote $${val} sits inside our 956-shop / 133-direct-source benchmark band. Still verify warranty SLA or unlock our weekly floor radar.`
+        };
+      }
+      return {
+        level: "high",
+        badge: isZh ? "ℹ️ 高于底价" : "ℹ️ ABOVE FLOOR",
+        headline: isZh
+          ? `ℹ️ 报价偏高：高于实盘核验上限 ($${sku.verifiedHigh} ${sku.unit})`
+          : `ℹ️ ABOVE VERIFIED FLOOR: Paying above direct-source band ($${sku.verifiedLow}–$${sku.verifiedHigh} ${sku.unit})`,
+        detail: isZh
+          ? `${sku.label} 报价 $${val} 存在溢价空间；可对比官方 80/20 混合 API 路由，或下单 $19 周报 / $29 单品类底价核验报告。`
+          : `${sku.label} quote $${val} carries a markup over direct-source benchmarks. Compare with 80/20 official API routing or request a $19/wk / $29 verified audit.`
+      };
+    }
+
+    function renderRedlineCheck() {
+      const skuEl = document.getElementById("redlineSkuSelect");
+      const priceEl = document.getElementById("redlinePriceInput");
+      const box = document.getElementById("redlineResultBox");
+      if (!skuEl || !priceEl || !box) return;
+      const verdict = evaluateRedlineQuote(skuEl.value, priceEl.value, lang);
+      box.className = `redline-result ${verdict.level}`;
+      box.innerHTML = [
+        `<div style="font-weight:700;">${escHtml(verdict.headline)}</div>`,
+        `<div class="subtitle" style="margin-top:4px;">${escHtml(verdict.detail)}</div>`
+      ].join("");
+    }
 
     function getTg() {
       return window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -1147,12 +1556,20 @@
           const shareTargetUrl = botUsername ? `#` : "#";
           btnShareTgEl.href = `#`;
         }
-        document.getElementById("btnShareX").href = `https://x.com/intent/tweet?text=${encoded}`;
+        const shareUrl = getCurrentShareUrl();
+        document.getElementById("btnShareX").href = `https://x.com/intent/tweet?text=${encoded}&url=${encodeURIComponent(shareUrl)}`;
       }
+
+      const mcpCodeEl = document.getElementById("mcpConfigCode");
+      if (mcpCodeEl) mcpCodeEl.textContent = buildMcpConfigSnippet();
+      const x402CurlEl = document.getElementById("x402CurlCode");
+      if (x402CurlEl) x402CurlEl.textContent = buildX402CurlSnippet(inM, outM, cachePct, cap);
+      syncUrlState();
 
       renderCredits(inM, outM, cachePct);
       updatePlanButtons();
       renderUsdtSlip();
+      renderRedlineCheck();
       if (unlockedAuditState) {
         renderUnlockedAuditPack(unlockedAuditState);
       }
@@ -1425,7 +1842,20 @@
         ["unlockCodeTitle", "unlockCodeTitle"],
         ["unlockChecklistTitle", "unlockChecklistTitle"],
         ["btnDownloadAuditMd", "btnDownloadAuditMd"],
-        ["btnDownloadAuditJson", "btnDownloadAuditJson"]
+        ["btnDownloadAuditJson", "btnDownloadAuditJson"],
+        ["btnCopyShareLink", "copyShareLinkBtn"],
+        ["mcpCardTitle", "mcpCardTitle"],
+        ["mcpCardSub", "mcpCardSub"],
+        ["btnCopyMcpConfig", "btnCopyMcpConfig"],
+        ["btnCopyX402Curl", "btnCopyX402Curl"],
+        ["btnCopyX402Sample", "btnCopyX402Sample"],
+        ["mcpConfigLabel", "mcpConfigLabel"],
+        ["x402CurlLabel", "x402CurlLabel"],
+        ["redlineTitle", "redlineTitle"],
+        ["redlineSub", "redlineSub"],
+        ["btnCheckRedline", "btnCheckRedline"],
+        ["btnRedlineToCheckout", "btnRedlineToCheckout"],
+        ["btnRedlineGithubIssue", "btnRedlineGithubIssue"]
       ].forEach(([elId, key]) => {
         const el = document.getElementById(elId);
         if (el && dict[key]) el.textContent = dict[key];
@@ -1475,6 +1905,52 @@
         try { await navigator.clipboard.writeText(latestShareText); } catch (_e) {}
       }
       document.getElementById("toastMsg").textContent = "Savings summary ready to share!";
+    });
+    document.getElementById("btnCopyShareLink").addEventListener("click", async () => {
+      const shareUrl = getCurrentShareUrl();
+      if (navigator.clipboard && shareUrl) {
+        try { await navigator.clipboard.writeText(shareUrl); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = lang === "zh"
+        ? `已复制分享链接：${shareUrl}`
+        : `Copied share link: ${shareUrl}`;
+    });
+    document.getElementById("btnCopyMcpConfig").addEventListener("click", async () => {
+      const snippet = buildMcpConfigSnippet();
+      if (navigator.clipboard && snippet) {
+        try { await navigator.clipboard.writeText(snippet); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = lang === "zh"
+        ? "已复制 Claude Desktop / Cursor MCP 配置 JSON！"
+        : "Copied Claude / Cursor MCP config JSON!";
+    });
+    document.getElementById("btnCopyX402Curl").addEventListener("click", async () => {
+      const st = getCurrentCalculatorState();
+      const snippet = buildX402CurlSnippet(st.inM, st.outM, st.cachePct, st.cap);
+      if (navigator.clipboard && snippet) {
+        try { await navigator.clipboard.writeText(snippet); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = lang === "zh"
+        ? "已复制实时 x402 curl 命令（$0.01 Base USDC/call）！"
+        : "Copied live x402 curl command ($0.01 Base USDC/call)!";
+    });
+    document.getElementById("btnCopyX402Sample").addEventListener("click", async () => {
+      const snippet = buildX402SampleCurlSnippet();
+      if (navigator.clipboard && snippet) {
+        try { await navigator.clipboard.writeText(snippet); } catch (_e) {}
+      }
+      document.getElementById("toastMsg").textContent = lang === "zh"
+        ? "已复制免费 ?sample=true curl 预览命令！"
+        : "Copied free ?sample=true curl preview command!";
+    });
+    document.getElementById("redlineSkuSelect").addEventListener("change", renderRedlineCheck);
+    document.getElementById("redlinePriceInput").addEventListener("input", renderRedlineCheck);
+    document.getElementById("btnCheckRedline").addEventListener("click", renderRedlineCheck);
+    document.getElementById("btnRedlineToCheckout").addEventListener("click", () => {
+      document.getElementById("usdtTierSelect").value = "weekly_floor_radar";
+      document.getElementById("usdtTierSlider").value = "3";
+      renderUsdtSlip();
+      setTab("checkout");
     });
     document.getElementById("btnCopyMemo").addEventListener("click", async () => {
       if (navigator.clipboard && lastMemoText) {
@@ -1953,6 +2429,7 @@
       triggerBlobDownload(`tokenradar-router-${unlockedAuditState.orderId}.json`, JSON.stringify(pack.configJson, null, 2), "application/json;charset=utf-8");
     });
 
+    applyInitialUrlState();
     applyLang();
     hydrateFromServer();
   </script>

@@ -1,0 +1,48 @@
+# TokenRadar v2.1
+
+> Free, zero-login LLM API cost calculator, 80/20 hybrid model router, official white-hat free-credits index, live x402 MCP endpoint, and anonymized anti-scam market redline checker (MIT licensed).
+
+## Live Web & Machine-Readable Endpoints
+
+- [TokenRadar Interactive Calculator (EN / 中文)](https://xgbtxy.github.io/tokenradar/): Zero-login single-file web app with 12 official LLM APIs, 80/20 hybrid routing estimator, 5 official free-credit programs, and interactive anti-scam redline checker.
+- [Public JSON Pricing & Benchmark Index](https://xgbtxy.github.io/tokenradar/tokenradar_public_index.json): Schema `2.1` JSON containing normalized USD/1M token rates (`official_public_docs`), free-credit programs, and anonymized benchmark metadata.
+- [GitHub Repository (MIT)](https://github.com/xgbtxy/tokenradar): Source, CI verification workflow, and custom audit issue template.
+
+## Shareable URL State
+
+Link directly to any workload comparison using query parameters:
+
+```text
+https://xgbtxy.github.io/tokenradar/?in=50&out=10&cache=40&comp=50&cap=coding&batch=0&lang=en
+```
+
+Supported parameters:
+- `in`: Monthly input tokens in millions (`1`–`500`)
+- `out`: Monthly output tokens in millions (`1`–`100`)
+- `cache`: Prompt cache hit rate percentage (`0`–`90`)
+- `comp`: Context compression percentage (`0`–`80`)
+- `cap`: Capability filter (`all`, `coding`, `reasoning`, `long_context`)
+- `batch`: Official Batch API -50% toggle (`0` or `1`)
+- `lang`: Interface language (`en` or `zh`)
+
+## Live x402 API & MCP Server
+
+- **MCP Server URL** (Claude Desktop / Cursor): `https://cf-x402-mcp.yan8925298.workers.dev/mcp`
+- **x402 Paid Endpoint** (`$0.01` Base USDC/call via HTTP 402): `POST https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router`
+- **Free Sample Preview** (HTTP 200 JSON): `GET https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router?sample=true`
+- **Server Source**: https://github.com/xgbtxy/cf-x402-mcp
+
+## Official White-Hat Free Credits & Off-Peak Programs
+
+1. OpenAI API Data Sharing — up to 10M free tokens/day (`gpt-4.1-mini` / `nano` / `gpt-4.1`)
+2. xAI API Data Sharing — `$150/month` API credits after `$5` historical spend
+3. Google AI Studio Free Tier — `$0/month` rate-limited Gemini 2.5 API tier
+4. AWS Activate Startup Credits — `$1,000–$100,000` credits redeemable on Amazon Bedrock Claude
+5. DeepSeek Off-Peak Window — 50% off V3 and 75% off R1 (`UTC 16:30–00:30`)
+
+## Anti-Scam Market Redline & Custom Verification
+
+- Strictly separated from official API pricing; pure research & verification consulting only (zero account sales, zero escrow, zero black-card tolerance).
+- Key anti-black-card cutoff: reject any `<$55` 30-day full-warranty 6-seat Admin Ultra 20X offer (breaches legal 50% promo floor).
+- [Custom Audit / BEP20 Order Issue Template](https://github.com/xgbtxy/tokenradar/issues/new?template=custom-audit-request.md)
+- [Official 0-SIM BEP20 Checkout](https://xgbtxy.github.io/tip.html)

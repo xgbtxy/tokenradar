@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xgbtxy.github.io/tokenradar/sitemap.xml
