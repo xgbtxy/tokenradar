@@ -114,6 +114,10 @@ jobs:
                 throw new Error(`Forbidden wallet address in ${file}: ${addr}`);
               }
             }
+            const tonAddrs = text.match(/\b(?:EQ|UQ|kQ|0Q)[A-Za-z0-9_-]{46}\b/g) || [];
+            if (tonAddrs.length > 0) {
+              throw new Error(`Forbidden TON wallet address in ${file}: ${tonAddrs[0]}`);
+            }
           }
           console.log("All JS syntax, JSON-LD, JSON schema, OG asset, and zero-leak checks PASSED.");
           EOF

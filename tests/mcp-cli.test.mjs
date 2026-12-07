@@ -9,6 +9,8 @@ import {
   FREE_CREDITS_PROGRAMS,
   LINKS,
   OFFICIAL_MODELS,
+  PACKAGE_VERSION,
+  PUBLIC_INFERENCE_ANCHORS,
   estimateLlmCost,
   evaluateRedlineQuote,
   listOfficialFreeCredits
@@ -123,12 +125,16 @@ test("zero hardcoded 0x wallet addresses or t.me links in CLI/MCP package files"
     assert.equal(/t\.me\//i.test(content), false, `Forbidden t.me link in ${rel}`);
     const ethMatches = content.match(/\b0x[0-9a-fA-F]{40}\b/g) || [];
     assert.equal(ethMatches.length, 0, `Forbidden 0x address in ${rel}: ${ethMatches.join(", ")}`);
+    const tonMatches = content.match(/\b(?:EQ|UQ|kQ|0Q)[A-Za-z0-9_-]{46}\b/g) || [];
+    assert.equal(tonMatches.length, 0, `Forbidden TON wallet in ${rel}: ${tonMatches.join(", ")}`);
   }
 });
 
 test("calc library matches 12 official models, fraction/percent cache normalization, and 80/20 hybrid routing math", () => {
   assert.equal(OFFICIAL_MODELS.length, 12);
   assert.equal(FREE_CREDITS_PROGRAMS.length, 5);
+  assert.equal(PUBLIC_INFERENCE_ANCHORS.length, 3);
+  assert.equal(PACKAGE_VERSION, "2.1.3");
 
   const fracRes = estimateLlmCost({ monthlyInputM: 50, monthlyOutputM: 10, cacheHitPct: 0.4 });
   const pctRes = estimateLlmCost({ monthlyInputM: 50, monthlyOutputM: 10, cacheHitPct: 40 });
@@ -270,7 +276,7 @@ test("MCP stdio JSON-RPC 2.0 handshake, tools/list, tools/call, and error handli
   assert.equal(initRes.id, 1);
   assert.equal(initRes.result.protocolVersion, "2025-03-26");
   assert.equal(initRes.result.serverInfo.name, "tokenradar-mcp");
-  assert.equal(initRes.result.serverInfo.version, "2.1.1");
+  assert.equal(initRes.result.serverInfo.version, "2.1.3");
 
   assert.equal(pingRes.id, 2);
   assert.deepEqual(pingRes.result, {});
@@ -312,16 +318,26 @@ test("MCP stdio JSON-RPC 2.0 handshake, tools/list, tools/call, and error handli
   assert.equal(parseErrRes.error.code, -32700);
 });
 
-test("static index.html and tokenradar_public_index.json stay synced at v2.1.2 with 7-RPC failover and zero 405 GET sample links", () => {
+test("static index.html and tokenradar_public_index.json stay synced at v2.1.3 with 7-RPC BEP20, TON URI builder, Omniston Guard & 2026-12-07 anchors", () => {
   const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
   const idx = JSON.parse(readFileSync(resolve(ROOT, "tokenradar_public_index.json"), "utf8"));
 
   assert.equal(idx.schema_version, "2.1");
+  assert.equal(idx.snapshot_date, "2026-12-07");
   assert.equal(idx.models.length, OFFICIAL_MODELS.length);
+  assert.equal(idx.public_inference_anchors.length, 3);
   assert.equal(idx.market_benchmark.x402_sample_method, "POST");
   assert.equal(idx.market_benchmark.official_mcp_registry_id, "io.github.xgbtxy/tokenradar");
+  assert.equal(idx.market_benchmark.ton_omniston_guard_url, "https://xgbtxy.github.io/ton-omniston-ai-guard/");
+  assert.equal(idx.market_benchmark.bep20_checkout_url, "https://xgbtxy.github.io/tip.html");
 
-  assert.match(html, /"softwareVersion":\s*"2\.1\.2"/);
+  for (const anchor of idx.public_inference_anchors) {
+    assert.ok(anchor.source_type && anchor.source_type.length > 0, `Missing source_type on ${anchor.id}`);
+    assert.equal(anchor.verified_date, "2026-12-07");
+    assert.ok(html.includes(anchor.source_type), `index.html missing anchor source_type: ${anchor.source_type}`);
+  }
+
+  assert.match(html, /"softwareVersion":\s*"2\.1\.3"/);
   for (const rpc of [
     "https://bsc-dataseed.binance.org",
     "https://bsc-rpc.publicnode.com",
@@ -336,6 +352,12 @@ test("static index.html and tokenradar_public_index.json stay synced at v2.1.2 w
   assert.ok(html.includes("raceBscRpcWave"), "index.html missing hedged multi-RPC wave failover");
   assert.ok(html.includes("scheduleBscAutoRetry"), "index.html missing countdown auto-retry");
   assert.ok(html.includes("btnReuseLastTx"), "index.html missing 1-click TxHash reuse button");
+  assert.ok(html.includes("buildTonTransferLinks"), "index.html missing TON ton://transfer URI builder");
+  assert.ok(html.includes("https://xgbtxy.github.io/ton-omniston-ai-guard/"), "index.html missing TON Omniston AI Guard link");
+  assert.ok(html.includes("https://github.com/xgbtxy/tokenradar/issues/new?template=custom-audit-request.md"), "index.html missing GitHub Issue template link");
+  assert.ok(html.includes("tonCrc16Ccitt"), "index.html missing TEP-2 CRC16-CCITT TON address validator");
+  assert.ok(html.includes("sanitizeAllowedAnchorUrl"), "index.html missing strict hostname allowlist for anchor URLs");
+  assert.equal(/\b(?:EQ|UQ|kQ|0Q)[A-Za-z0-9_-]{46}\b/.test(html), false, "index.html must not contain hardcoded TON wallet addresses");
   assert.equal(
     html.includes('href="https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router?sample=true"'),
     false,

@@ -85,7 +85,8 @@ function formatHelp() {
     `  Web Calculator : ${LINKS.web_calculator}`,
     `  Live x402 API  : ${LINKS.x402_api} (${LINKS.x402_price})`,
     `  Live x402 MCP  : ${LINKS.x402_mcp}`,
-    `  BEP20 Checkout : ${LINKS.bep20_checkout}`
+    `  BEP20 Checkout : ${LINKS.bep20_checkout}`,
+    `  TON Swap Guard : ${LINKS.ton_omniston_guard}`
   ].join("\n");
 }
 
@@ -118,7 +119,8 @@ function formatCalcText(result) {
     "",
     `Interactive Calculator : ${result.links.calculator_url}`,
     `Paid x402 API ($0.01)  : ${result.links.x402_api_url}`,
-    `0-SIM BEP20 Audit Pack : ${result.links.bep20_checkout_url}`
+    `0-SIM BEP20 Audit Pack : ${result.links.bep20_checkout_url}`,
+    `TON Omniston AI Guard  : ${result.links.ton_omniston_guard_url}`
   );
   return lines.join("\n");
 }
@@ -156,11 +158,18 @@ function formatFreeCreditsText(result) {
       `   Official Doc: ${p.official_docs_url}`
     );
   }
+  if (Array.isArray(result.public_inference_anchors) && result.public_inference_anchors.length > 0) {
+    lines.push("", "Verified Public Inference & x402/TEE Anchors:");
+    for (const a of result.public_inference_anchors) {
+      lines.push(`- ${a.anchor_name} [${a.source_type}] -> ${a.highlight_rates_per_1m} (${a.official_docs_url})`);
+    }
+  }
   lines.push(
     "",
     `Interactive Calculator : ${result.links.calculator_url}`,
     `Paid x402 API ($0.01)  : ${result.links.x402_api_url}`,
-    `0-SIM BEP20 Audit Pack : ${result.links.bep20_checkout_url}`
+    `0-SIM BEP20 Audit Pack : ${result.links.bep20_checkout_url}`,
+    `TON Omniston AI Guard  : ${result.links.ton_omniston_guard_url}`
   );
   return lines.join("\n");
 }

@@ -112,7 +112,7 @@ export const MCP_TOOLS = Object.freeze([
   {
     name: "list_official_free_credits",
     description:
-      "List 5 verified official white-hat LLM API free-credit and off-peak discount programs (OpenAI, xAI, Google AI Studio, AWS Activate Bedrock, DeepSeek Off-Peak) with estimated monthly savings.",
+      "List 5 verified official white-hat LLM API free-credit/off-peak programs plus 2026-12-07 verified public inference anchors (OpenRouter 464, Venice x402/USDC, Chutes TEE) with estimated monthly savings.",
     inputSchema: {
       type: "object",
       properties: {
@@ -230,7 +230,7 @@ export function handleJsonRpcMessage(msg) {
           name: "tokenradar-mcp",
           version: PACKAGE_VERSION
         },
-        instructions: `Pure local zero-key LLM cost estimator, 80/20 hybrid router, white-hat free-credits index, and anti-scam redline checker. Interactive web UI: ${LINKS.web_calculator} | Live paid x402 API ($0.01 Base USDC/call): ${LINKS.x402_api} | 0-SIM BEP20 audit checkout: ${LINKS.bep20_checkout}`
+        instructions: `Pure local zero-key LLM cost estimator, 80/20 hybrid router, white-hat free-credits & public inference anchors index, and anti-scam redline checker. Interactive web UI: ${LINKS.web_calculator} | Live paid x402 API ($0.01 Base USDC/call): ${LINKS.x402_api} | 0-SIM BEP20 checkout: ${LINKS.bep20_checkout} | TON Omniston AI Swap Guard: ${LINKS.ton_omniston_guard}`
       }
     };
   }

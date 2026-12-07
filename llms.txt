@@ -1,12 +1,13 @@
-# TokenRadar v2.1.2
+# TokenRadar v2.1.3
 
-> Free, zero-login LLM API cost calculator, 80/20 hybrid model router, official white-hat free-credits index, live x402 MCP endpoint, and anonymized anti-scam market redline checker (MIT licensed).
+> Free, zero-login LLM API cost calculator, 80/20 hybrid model router, 2026-12-07 white-hat public inference anchors, live x402 MCP endpoint, and 0-SIM BEP20 + TON anti-scam market redline guard (MIT licensed).
 
 ## Live Web & Machine-Readable Endpoints
 
-- [TokenRadar Interactive Calculator (EN / 中文)](https://xgbtxy.github.io/tokenradar/): Zero-login single-file web app with 12 official LLM APIs, 80/20 hybrid routing estimator, 5 official free-credit programs, and interactive anti-scam redline checker.
-- [Public JSON Pricing & Benchmark Index](https://xgbtxy.github.io/tokenradar/tokenradar_public_index.json): Schema `2.1` JSON containing normalized USD/1M token rates (`official_public_docs`), free-credit programs, and anonymized benchmark metadata.
-- [GitHub Repository (MIT)](https://github.com/xgbtxy/tokenradar): Source, CI verification workflow, and custom audit issue template.
+- [TokenRadar Interactive Calculator (EN / 中文)](https://xgbtxy.github.io/tokenradar/): Zero-login single-file web app with 12 official LLM APIs, 3 live-verified public inference anchors (`OpenRouter` 464 models, `Venice.ai` x402/USDC, `Chutes.ai` TEE), 80/20 hybrid routing estimator, 5 official free-credit programs, 7-RPC BEP20 3s self-verify, and TON `ton://transfer` + Omniston Guard integration.
+- [Public JSON Pricing & Benchmark Index](https://xgbtxy.github.io/tokenradar/tokenradar_public_index.json): Schema `2.1` JSON (`snapshot_date: "2026-12-07"`) containing normalized USD/1M token rates (`official_public_docs`), explicit `source_type` `public_inference_anchors`, free-credit programs, and anonymized benchmark metadata.
+- [TON Omniston AI Swap Guard (v1.1.1)](https://xgbtxy.github.io/ton-omniston-ai-guard/): Companion STON.fi Omniston route & TokensDB honeypot/tax/impact safety check before swapping TON/Jettons to USDT.
+- [GitHub Repository (MIT)](https://github.com/xgbtxy/tokenradar): Source, CI verification workflow, and 0-SIM BEP20/TON custom audit issue template.
 
 ## Shareable URL State
 
@@ -28,6 +29,7 @@ Supported parameters:
 - `tab`: Active tab (`calc`, `credits`, `benchmark`, `checkout`)
 - `sku` & `price`: Deep-link parameters for `tab=benchmark` redline check (e.g. `?tab=benchmark&sku=ultra_20x_admin_6seat&price=42`)
 - `tier`: Deep-link parameter for `tab=checkout` (`stack_audit_pack`, `pro_monthly`, `team_desk_monthly`, `weekly_floor_radar`, `single_category_unlock`)
+- `net`: Optional settlement rail pre-select for `tab=checkout` (`BEP20`, `TON`, `BINANCE_PAY`, `SOL`)
 
 ## Zero-Install Local CLI & stdio MCP Server (Node 20+, Zero Dependencies)
 
@@ -53,9 +55,16 @@ Supported parameters:
 4. AWS Activate Startup Credits — `$1,000–$100,000` credits redeemable on Amazon Bedrock Claude
 5. DeepSeek Off-Peak Window — 50% off V3 and 75% off R1 (`UTC 16:30–00:30`)
 
-## Anti-Scam Market Redline & Custom Verification
+## 2026-12-07 Verified White-Hat Public Inference Anchors (Explicit `source_type`)
 
-- Strictly separated from official API pricing; pure research & verification consulting only (zero account sales, zero escrow, zero black-card tolerance).
+1. **OpenRouter (`public_api_catalog`)** — 464 live public models (`https://openrouter.ai/api/v1/models`), e.g. Qwen3 Coder 30B `$0.07/$0.28` per 1M, DeepSeek V3.1 `$0.25/$0.95` per 1M.
+2. **Venice.ai (`public_x402_api_docs`)** — 138 zero-data-retention models supporting x402 USDC & DIEM credits (`https://docs.venice.ai/overview/pricing`).
+3. **Chutes.ai (`public_tee_api_catalog`)** — 28 decentralized confidential TEE models (`https://chutes.ai`), e.g. Gemma-4 26B TEE `$0.04/$0.15` per 1M, Qwen4 35B TEE `$0.04/$0.25` per 1M.
+
+## Anti-Scam Market Redline & 0-SIM BEP20 / TON Settlement
+
+- Strictly separated from official API pricing; pure research & verification consulting only (zero account sales, zero escrow, zero black-card tolerance, zero hardcoded personal wallet addresses).
 - Key anti-black-card cutoff: reject any `<$55` 30-day full-warranty 6-seat Admin Ultra 20X offer (breaches legal 50% promo floor).
-- [Custom Audit / BEP20 Order Issue Template](https://github.com/xgbtxy/tokenradar/issues/new?template=custom-audit-request.md)
+- [Custom Audit / BEP20 & TON Order Issue Template](https://github.com/xgbtxy/tokenradar/issues/new?template=custom-audit-request.md)
 - [Official 0-SIM BEP20 Checkout](https://xgbtxy.github.io/tip.html)
+- [TON Pre-Swap Route & Honeypot Guard (`ton-omniston-ai-guard`)](https://xgbtxy.github.io/ton-omniston-ai-guard/)

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1",
-  "snapshot_date": "2026-12-06",
+  "snapshot_date": "2026-12-07",
   "source_type": "official_public_docs",
   "currency": "USD",
   "unit": "per_1m_tokens",
@@ -300,6 +300,65 @@
       "official_docs_url": "https://api-docs.deepseek.com/quick_start/pricing"
     }
   ],
+  "public_inference_anchors": [
+    {
+      "id": "openrouter/public-catalog-464",
+      "provider": "OpenRouter",
+      "anchor_name": "OpenRouter Unified Public Catalog (464 Models)",
+      "source_type": "public_api_catalog",
+      "verified_date": "2026-12-07",
+      "http_status": 200,
+      "catalog_models_count": 464,
+      "payment_rails": [
+        "Card",
+        "Crypto / USDC",
+        "OpenAI-Compatible API"
+      ],
+      "sample_floor_input_per_1m": 0.07,
+      "sample_floor_output_per_1m": 0.28,
+      "highlight_rates_per_1m": "Qwen3 Coder 30B $0.07/$0.28 · Qwen3 Coder Next $0.12/$0.80 · DeepSeek V3.1 $0.25/$0.95",
+      "public_api_url": "https://openrouter.ai/api/v1/models",
+      "official_docs_url": "https://openrouter.ai/models"
+    },
+    {
+      "id": "venice/x402-usdc-no-log",
+      "provider": "Venice.ai",
+      "anchor_name": "Venice Private No-Log Inference & x402/USDC Rail (138 Models)",
+      "source_type": "public_x402_api_docs",
+      "verified_date": "2026-12-07",
+      "http_status": 200,
+      "catalog_models_count": 138,
+      "payment_rails": [
+        "x402 USDC",
+        "USD",
+        "DIEM Staking Credits"
+      ],
+      "sample_floor_input_per_1m": 0.375,
+      "sample_floor_output_per_1m": 3.125,
+      "highlight_rates_per_1m": "Zero-data-retention API · Flash Lite $0.375/$3.125 · 90%+ prompt cache read discount",
+      "public_api_url": "https://api.venice.ai/api/v1/models",
+      "official_docs_url": "https://docs.venice.ai/overview/pricing"
+    },
+    {
+      "id": "chutes/tee-confidential-economy",
+      "provider": "Chutes.ai",
+      "anchor_name": "Chutes Decentralized TEE Economy Layer (28 Confidential Models)",
+      "source_type": "public_tee_api_catalog",
+      "verified_date": "2026-12-07",
+      "http_status": 200,
+      "catalog_models_count": 28,
+      "payment_rails": [
+        "Crypto / TAO",
+        "USD PAYG",
+        "Attested TEE OpenAI-Compatible API"
+      ],
+      "sample_floor_input_per_1m": 0.039,
+      "sample_floor_output_per_1m": 0.15,
+      "highlight_rates_per_1m": "Gemma-4 26B TEE $0.04/$0.15 · Qwen4 35B TEE $0.04/$0.25 · Qwen3.8 27B TEE $0.039/$1.25",
+      "public_api_url": "https://llm.chutes.ai/v1/models",
+      "official_docs_url": "https://chutes.ai"
+    }
+  ],
   "market_benchmark": {
     "anonymized": true,
     "baseline_date": "2026-12-06",
@@ -325,6 +384,9 @@
     "public_calculator_url": "https://xgbtxy.github.io/tokenradar/",
     "llms_txt_url": "https://xgbtxy.github.io/tokenradar/llms.txt",
     "bep20_checkout_url": "https://xgbtxy.github.io/tip.html",
+    "ton_transfer_uri_template": "ton://transfer/<MERCHANT_TON_ADDRESS>?amount=<AMOUNT_NANOTON>&text=<ORDER_MEMO>",
+    "ton_omniston_guard_url": "https://xgbtxy.github.io/ton-omniston-ai-guard/",
+    "ton_omniston_guard_repo": "https://github.com/xgbtxy/ton-omniston-ai-guard",
     "custom_audit_issue_url": "https://github.com/xgbtxy/tokenradar/issues/new?template=custom-audit-request.md",
     "official_mcp_registry_id": "io.github.xgbtxy/tokenradar",
     "x402_mcp_server_url": "https://cf-x402-mcp.yan8925298.workers.dev/mcp",

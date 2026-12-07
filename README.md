@@ -45,20 +45,25 @@ Add this snippet to `claude_desktop_config.json`, `.cursor/mcp.json`, or Windsur
 }
 ```
 
-Need hosted machine-to-machine routing or deep audit delivery? Use the live **$0.01 Base USDC x402 API/MCP** below or unlock the full **0-SIM BEP20 Audit Pack** at **[xgbtxy.github.io/tip.html](https://xgbtxy.github.io/tip.html)** (or submit a [Custom Audit GitHub Issue](https://github.com/xgbtxy/tokenradar/issues/new?template=custom-audit-request.md)).
+Need hosted machine-to-machine routing, TON pre-swap safety checks, or deep audit delivery? Use the live **$0.01 Base USDC x402 API/MCP** below, unlock the **0-SIM BEP20 Audit Pack** in 3 seconds at **[xgbtxy.github.io/tip.html](https://xgbtxy.github.io/tip.html)**, preview a zero-hardcoded-wallet **`ton://transfer` intent** paired with **[TON Omniston AI Guard](https://xgbtxy.github.io/ton-omniston-ai-guard/)**, or submit a **[0-SIM BEP20 / TON GitHub Issue Order](https://github.com/xgbtxy/tokenradar/issues/new?template=custom-audit-request.md)**.
 
 ---
 
 ## Key Capabilities
 
-### 1. Permanent Free Official LLM API Cost Calculator & Shareable URL State
-- Indexes normalized official public documentation pricing (`source_type: "official_public_docs"`, `2026-12-06` snapshot) across **12 models** from **OpenAI (`gpt-4.1` / `mini` / `nano`), Anthropic (`claude-sonnet-4` / `haiku-3.5`), Google (`gemini-2.5-pro` / `flash`), DeepSeek (`deepseek-chat` / `reasoner`), xAI (`grok-3-mini`), Groq (`llama-3.3-70b-versatile`), and OpenRouter (`qwen3-coder-480b`)**.
+### 1. Permanent Free Official LLM API Cost Calculator, 2026-12-07 Public Anchors & Shareable URL State
+- Indexes normalized official public documentation pricing (`source_type: "official_public_docs"`, `2026-12-07` snapshot) across **12 models** from **OpenAI (`gpt-4.1` / `mini` / `nano`), Anthropic (`claude-sonnet-4` / `haiku-3.5`), Google (`gemini-2.5-pro` / `flash`), DeepSeek (`deepseek-chat` / `reasoner`), xAI (`grok-3-mini`), Groq (`llama-3.3-70b-versatile`), and OpenRouter (`qwen3-coder-480b`)**.
+- Syncs **3 live-verified `2026-12-07` white-hat public inference anchors** with explicit `source_type` tags and zero private-channel leakage:
+  1. **OpenRouter (`public_api_catalog`)** — **464 live models** (`https://openrouter.ai/api/v1/models`, e.g., Qwen3 Coder 30B `$0.07/$0.28` per 1M).
+  2. **Venice.ai (`public_x402_api_docs`)** — **138 zero-data-retention models** supporting **x402 USDC & DIEM** (`https://docs.venice.ai/overview/pricing`).
+  3. **Chutes.ai (`public_tee_api_catalog`)** — **28 confidential TEE models** (`https://chutes.ai`, e.g., Gemma-4 26B TEE `$0.04/$0.15` per 1M, Qwen4 35B TEE `$0.04/$0.25` per 1M).
 - Interactive workload sliders for monthly input/output tokens, **prompt cache hit rate (`0%–90%`)**, **deterministic context compression (`0%–80%`, e.g. [`xgbtxy/ap`](https://github.com/xgbtxy/ap))**, capability filtering (`coding`, `reasoning`, `long_context`), and official **Batch API (`-50%`)** discounts.
 - **Shareable URL State (`?in=...&out=...&cache=...&comp=...&cap=...&batch=...&lang=...`)** with 1-click **"Copy Share Link"** so teams can share exact workload comparisons on X, HN, or Slack (with rich `1200x630` OpenGraph previews).
 
-### 2. 80/20 Hybrid Router Calculator & Code Generator
+### 2. 80/20 Hybrid Router Calculator & Dual-Chain 0-SIM Settlement (BEP20 + TON)
 - Benchmarks **80% Economy/Balanced + 20% Frontier** routing against 100% Frontier raw spend in real time (typically **70%–85% net monthly savings** on mixed agent/coding workloads).
-- Includes browser-side 3-second BNB Smart Chain (BEP20 USDT/USDC) receipt verification via **7-endpoint hedged public BSC JSON-RPC failover** (`eth_getTransactionReceipt`, `AbortController` per-node timeout, countdown auto-retry, and 1-click TxHash reuse) with **zero backend** and **zero hardcoded wallet addresses**, unlocking runnable OpenAI-compatible Python & Node.js 80/20 router templates plus `.md` / `.json` audit exports.
+- **BNB Smart Chain (BEP20 USDT/USDC) 3-Second Self-Verify**: Browser-side receipt verification via **7-endpoint hedged public BSC JSON-RPC failover** (`eth_getTransactionReceipt`, `AbortController` per-node timeout, countdown auto-retry, and 1-click TxHash reuse) with **zero backend** and **zero hardcoded wallet addresses**, unlocking runnable OpenAI-compatible Python & Node.js 80/20 router templates plus `.md` / `.json` audit exports.
+- **TON Ecosystem `ton://transfer` Intent Builder & STON.fi Omniston Safety Guard**: Generates standard TEP `ton://transfer` payment intents synced to your `ORDER_ID` (zero hardcoded personal TON address) and cross-links [`xgbtxy/ton-omniston-ai-guard`](https://github.com/xgbtxy/ton-omniston-ai-guard) ([Live Web Guard](https://xgbtxy.github.io/ton-omniston-ai-guard/)) so TON developers can audit STON.fi Omniston swap routes & TokensDB honeypot/tax flags before settling USDT.
 
 ### 3. Five Official White-Hat Free-Credit & Off-Peak Programs
 Strictly official vendor programs only (zero gray-market accounts or resold credentials):

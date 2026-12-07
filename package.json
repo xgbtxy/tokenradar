@@ -1,7 +1,7 @@
 {
   "name": "tokenradar-mcp",
   "mcpName": "io.github.xgbtxy/tokenradar",
-  "version": "2.1.1",
+  "version": "2.1.3",
   "description": "Zero-dependency LLM API cost calculator, 80/20 hybrid router, white-hat free credits & anti-scam redline checker CLI and stdio MCP server.",
   "license": "MIT",
   "type": "module",
@@ -42,7 +42,10 @@
     "openai",
     "anthropic",
     "gemini",
-    "deepseek"
+    "deepseek",
+    "bnb-chain",
+    "ton",
+    "finops"
   ],
   "homepage": "https://xgbtxy.github.io/tokenradar/",
   "repository": {
