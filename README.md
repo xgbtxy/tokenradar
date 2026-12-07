@@ -3,6 +3,7 @@
 [![CI & GitHub Pages](https://github.com/xgbtxy/tokenradar/actions/workflows/ci-pages.yml/badge.svg)](https://github.com/xgbtxy/tokenradar/actions/workflows/ci-pages.yml)
 [![Live Web Calculator](https://img.shields.io/badge/Live_Calculator-xgbtxy.github.io%2Ftokenradar-22c55e)](https://xgbtxy.github.io/tokenradar/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![tokenradar MCP server](https://glama.ai/mcp/servers/xgbtxy/tokenradar/badges/score.svg)](https://glama.ai/mcp/servers/xgbtxy/tokenradar)
 
 **Live Zero-Login Web Calculator (EN / 中文):** **https://xgbtxy.github.io/tokenradar/**  
 **Machine-Readable JSON Pricing Index:** **https://xgbtxy.github.io/tokenradar/tokenradar_public_index.json**  
