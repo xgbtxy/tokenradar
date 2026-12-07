@@ -6,6 +6,7 @@
 [![tokenradar MCP server](https://glama.ai/mcp/servers/xgbtxy/tokenradar/badges/score.svg)](https://glama.ai/mcp/servers/xgbtxy/tokenradar)
 
 **Live Zero-Login Web Calculator (EN / 中文):** **https://xgbtxy.github.io/tokenradar/**  
+**Official MCP Registry (`io.github.xgbtxy/tokenradar`):** `npx -y github:xgbtxy/tokenradar`  
 **Machine-Readable JSON Pricing Index:** **https://xgbtxy.github.io/tokenradar/tokenradar_public_index.json**  
 **LLM Agent Discovery (`llms.txt`):** **https://xgbtxy.github.io/tokenradar/llms.txt**  
 **Zero-Install Local CLI & stdio MCP (Node 20+, 0 deps):** `npx -y github:xgbtxy/tokenradar calc --in 50 --out 10 --cache 0.4`
@@ -57,7 +58,7 @@ Need hosted machine-to-machine routing or deep audit delivery? Use the live **$0
 
 ### 2. 80/20 Hybrid Router Calculator & Code Generator
 - Benchmarks **80% Economy/Balanced + 20% Frontier** routing against 100% Frontier raw spend in real time (typically **70%–85% net monthly savings** on mixed agent/coding workloads).
-- Includes browser-side 3-second BNB Smart Chain (BEP20 USDT/USDC) receipt verification via public BSC JSON-RPC (`eth_getTransactionReceipt`) with **zero backend** and **zero hardcoded wallet addresses**, unlocking runnable OpenAI-compatible Python & Node.js 80/20 router templates plus `.md` / `.json` audit exports.
+- Includes browser-side 3-second BNB Smart Chain (BEP20 USDT/USDC) receipt verification via **7-endpoint hedged public BSC JSON-RPC failover** (`eth_getTransactionReceipt`, `AbortController` per-node timeout, countdown auto-retry, and 1-click TxHash reuse) with **zero backend** and **zero hardcoded wallet addresses**, unlocking runnable OpenAI-compatible Python & Node.js 80/20 router templates plus `.md` / `.json` audit exports.
 
 ### 3. Five Official White-Hat Free-Credit & Off-Peak Programs
 Strictly official vendor programs only (zero gray-market accounts or resold credentials):
@@ -81,13 +82,15 @@ Connect **Claude Desktop**, **Cursor**, or any AI agent directly to TokenRadar's
 ```
 
 ```bash
-# Free sample preview (HTTP 200 JSON)
-curl -sS "https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router?sample=true"
+# Free sample preview (HTTP 200 JSON via POST ?sample=true)
+curl -sS -X POST "https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router?sample=true" \
+  -H "Content-Type: application/json" \
+  -d '{"sample": true, "input_tokens_m": 50, "output_tokens_m": 10, "cache_hit_pct": 40, "capability": "coding"}'
 
 # Paid x402 call ($0.01 Base USDC via HTTP 402 Payment Required handshake)
 curl -i -X POST "https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router" \
   -H "Content-Type: application/json" \
-  -d '{"monthly_input_m": 50, "monthly_output_m": 10, "cache_hit_pct": 40, "capability": "coding"}'
+  -d '{"input_tokens_m": 50, "output_tokens_m": 10, "cache_hit_pct": 40, "compression_pct": 50, "capability": "coding"}'
 ```
 
 Source repository for the Cloudflare Workers x402 & MCP server: [`xgbtxy/cf-x402-mcp`](https://github.com/xgbtxy/cf-x402-mcp). Machine-readable agent index: [`llms.txt`](https://xgbtxy.github.io/tokenradar/llms.txt).

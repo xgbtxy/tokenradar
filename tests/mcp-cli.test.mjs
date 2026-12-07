@@ -148,7 +148,13 @@ test("calc library matches 12 official models, fraction/percent cache normalizat
   assert.equal(fracRes.hybrid_80_20.pure_frontier_monthly_usd, 300);
   assert.ok(fracRes.hybrid_80_20.savings_pct > 70);
   assert.ok(fracRes.links.calculator_url.startsWith(LINKS.web_calculator));
+  assert.equal(fracRes.links.instant_audit_checkout_url, `${LINKS.web_calculator}?tab=checkout&tier=stack_audit_pack`);
   assert.equal(fracRes.links.x402_api_url, LINKS.x402_api);
+
+  const groqRes = estimateLlmCost({ monthlyInputM: 20, monthlyOutputM: 5, provider: "Groq" });
+  assert.equal(groqRes.models.length, 1);
+  assert.equal(groqRes.models[0].provider, "Groq");
+  assert.match(groqRes.links.calculator_url, /provider=Groq/);
 });
 
 test("CLI calc, redline, free-credits, and MCP-bin CLI delegation work end-to-end", () => {
@@ -178,6 +184,9 @@ test("CLI calc, redline, free-credits, and MCP-bin CLI delegation work end-to-en
   assert.equal(parsedReject.sku, "ultra_20x_admin_6seat");
   assert.equal(parsedReject.verdict, "REDLINE_REJECT");
   assert.equal(parsedReject.level, "reject");
+  assert.match(parsedReject.links.redline_checker_url, /tab=benchmark&sku=ultra_20x_admin_6seat&price=42/);
+  assert.equal(parsedReject.links.instant_audit_checkout_url, `${LINKS.web_calculator}?tab=checkout&tier=stack_audit_pack`);
+  assert.equal(parsedReject.links.weekly_radar_checkout_url, `${LINKS.web_calculator}?tab=checkout&tier=weekly_floor_radar`);
 
   // Verified band
   const verified = evaluateRedlineQuote({ sku: "ultra20x", quotedUsd: 67 });
@@ -301,4 +310,35 @@ test("MCP stdio JSON-RPC 2.0 handshake, tools/list, tools/call, and error handli
 
   assert.equal(parseErrRes.id, null);
   assert.equal(parseErrRes.error.code, -32700);
+});
+
+test("static index.html and tokenradar_public_index.json stay synced at v2.1.2 with 7-RPC failover and zero 405 GET sample links", () => {
+  const html = readFileSync(resolve(ROOT, "index.html"), "utf8");
+  const idx = JSON.parse(readFileSync(resolve(ROOT, "tokenradar_public_index.json"), "utf8"));
+
+  assert.equal(idx.schema_version, "2.1");
+  assert.equal(idx.models.length, OFFICIAL_MODELS.length);
+  assert.equal(idx.market_benchmark.x402_sample_method, "POST");
+  assert.equal(idx.market_benchmark.official_mcp_registry_id, "io.github.xgbtxy/tokenradar");
+
+  assert.match(html, /"softwareVersion":\s*"2\.1\.2"/);
+  for (const rpc of [
+    "https://bsc-dataseed.binance.org",
+    "https://bsc-rpc.publicnode.com",
+    "https://bsc-dataseed2.defibit.io",
+    "https://bsc-dataseed4.defibit.io",
+    "https://bsc-dataseed2.ninicoin.io",
+    "https://bsc-dataseed1.defibit.io",
+    "https://bsc-dataseed1.ninicoin.io"
+  ]) {
+    assert.ok(html.includes(rpc), `index.html missing BSC RPC endpoint: ${rpc}`);
+  }
+  assert.ok(html.includes("raceBscRpcWave"), "index.html missing hedged multi-RPC wave failover");
+  assert.ok(html.includes("scheduleBscAutoRetry"), "index.html missing countdown auto-retry");
+  assert.ok(html.includes("btnReuseLastTx"), "index.html missing 1-click TxHash reuse button");
+  assert.equal(
+    html.includes('href="https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router?sample=true"'),
+    false,
+    "index.html must not contain a GET <a> link to POST-only ?sample=true endpoint"
+  );
 });

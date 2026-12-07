@@ -1,4 +1,4 @@
-# TokenRadar v2.1
+# TokenRadar v2.1.2
 
 > Free, zero-login LLM API cost calculator, 80/20 hybrid model router, official white-hat free-credits index, live x402 MCP endpoint, and anonymized anti-scam market redline checker (MIT licensed).
 
@@ -24,9 +24,14 @@ Supported parameters:
 - `cap`: Capability filter (`all`, `coding`, `reasoning`, `long_context`)
 - `batch`: Official Batch API -50% toggle (`0` or `1`)
 - `lang`: Interface language (`en` or `zh`)
+- `provider`: Optional provider filter (`all`, `OpenAI`, `Anthropic`, `Google`, `xAI`, `DeepSeek`, `Groq`, `OpenRouter`)
+- `tab`: Active tab (`calc`, `credits`, `benchmark`, `checkout`)
+- `sku` & `price`: Deep-link parameters for `tab=benchmark` redline check (e.g. `?tab=benchmark&sku=ultra_20x_admin_6seat&price=42`)
+- `tier`: Deep-link parameter for `tab=checkout` (`stack_audit_pack`, `pro_monthly`, `team_desk_monthly`, `weekly_floor_radar`, `single_category_unlock`)
 
 ## Zero-Install Local CLI & stdio MCP Server (Node 20+, Zero Dependencies)
 
+- **Official MCP Registry ID**: `io.github.xgbtxy/tokenradar`
 - **CLI Quickstart**: `npx -y github:xgbtxy/tokenradar calc --in 50 --out 10 --cache 0.4`
 - **Redline Check**: `npx -y github:xgbtxy/tokenradar redline --sku ultra20x --price 42`
 - **Official Free Credits**: `npx -y github:xgbtxy/tokenradar free-credits`
@@ -35,8 +40,9 @@ Supported parameters:
 ## Live x402 API & MCP Server
 
 - **MCP Server URL** (Claude Desktop / Cursor): `https://cf-x402-mcp.yan8925298.workers.dev/mcp`
-- **x402 Paid Endpoint** (`$0.01` Base USDC/call via HTTP 402): `POST https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router`
-- **Free Sample Preview** (HTTP 200 JSON): `GET https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router?sample=true`
+- **OpenAPI 3.1 Spec** (HTTP 200 JSON): `GET https://cf-x402-mcp.yan8925298.workers.dev/openapi.json`
+- **x402 Paid Endpoint** (`$0.01` Base USDC/call via HTTP 402): `POST https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router` (JSON body: `{"input_tokens_m": 50, "output_tokens_m": 10, "cache_hit_pct": 40, "capability": "coding"}`)
+- **Free Sample Preview** (HTTP 200 JSON): `POST https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router?sample=true` (JSON body: `{"sample": true, "input_tokens_m": 50, "output_tokens_m": 10}`)
 - **Server Source**: https://github.com/xgbtxy/cf-x402-mcp
 
 ## Official White-Hat Free Credits & Off-Peak Programs

@@ -326,9 +326,12 @@
     "llms_txt_url": "https://xgbtxy.github.io/tokenradar/llms.txt",
     "bep20_checkout_url": "https://xgbtxy.github.io/tip.html",
     "custom_audit_issue_url": "https://github.com/xgbtxy/tokenradar/issues/new?template=custom-audit-request.md",
+    "official_mcp_registry_id": "io.github.xgbtxy/tokenradar",
     "x402_mcp_server_url": "https://cf-x402-mcp.yan8925298.workers.dev/mcp",
+    "x402_openapi_url": "https://cf-x402-mcp.yan8925298.workers.dev/openapi.json",
     "x402_mcp_endpoint": "https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router",
     "x402_sample_url": "https://cf-x402-mcp.yan8925298.workers.dev/api/llm-cost-router?sample=true",
+    "x402_sample_method": "POST",
     "x402_price_usd": 0.01,
     "x402_price_unit": "Base USDC per call via x402"
   }
