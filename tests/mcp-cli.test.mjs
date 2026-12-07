@@ -100,8 +100,12 @@ test("package.json and server.json match MCP Registry constraints with zero exte
   assert.equal(srv.name, pkg.mcpName);
   assert.equal(srv.version, pkg.version);
   assert.ok(srv.description.length > 0 && srv.description.length <= 100, `server.json description must be <=100 chars, got ${srv.description.length}`);
-  assert.equal(srv.packages[0].registryType, "npm");
-  assert.equal(srv.packages[0].identifier, pkg.name);
+  assert.equal(srv.packages[0].registryType, "mcpb");
+  assert.equal(
+    srv.packages[0].identifier,
+    `https://github.com/xgbtxy/tokenradar/releases/download/v${pkg.version}/tokenradar-mcp.mcpb`
+  );
+  assert.match(srv.packages[0].fileSha256, /^[0-9a-f]{64}$/);
   assert.equal(srv.packages[0].transport.type, "stdio");
 });
 
@@ -257,7 +261,7 @@ test("MCP stdio JSON-RPC 2.0 handshake, tools/list, tools/call, and error handli
   assert.equal(initRes.id, 1);
   assert.equal(initRes.result.protocolVersion, "2025-03-26");
   assert.equal(initRes.result.serverInfo.name, "tokenradar-mcp");
-  assert.equal(initRes.result.serverInfo.version, "2.1.0");
+  assert.equal(initRes.result.serverInfo.version, "2.1.1");
 
   assert.equal(pingRes.id, 2);
   assert.deepEqual(pingRes.result, {});

@@ -1,8 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.xgbtxy/tokenradar",
+  "title": "TokenRadar LLM Cost & Anti-Scam MCP",
   "description": "Zero-dep LLM API cost calculator, 80/20 hybrid router, free credits & anti-scam redline MCP.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "websiteUrl": "https://xgbtxy.github.io/tokenradar/",
   "repository": {
     "url": "https://github.com/xgbtxy/tokenradar",
@@ -10,9 +11,10 @@
   },
   "packages": [
     {
-      "registryType": "npm",
-      "identifier": "tokenradar-mcp",
-      "version": "2.1.0",
+      "registryType": "mcpb",
+      "identifier": "https://github.com/xgbtxy/tokenradar/releases/download/v2.1.1/tokenradar-mcp.mcpb",
+      "version": "2.1.1",
+      "fileSha256": "3f53c82059e7a0012a3c1f7b58f3d092507c3458a3fddc22807255c4b8d56a7a",
       "transport": {
         "type": "stdio"
       }
